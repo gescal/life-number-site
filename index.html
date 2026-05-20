@@ -2282,12 +2282,16 @@
       const spiritualLine = pickLargeLineByCategory(result.lines.large, "spiritual");
       const relationalLine = pickLargeLineByCategory(result.lines.large, "relational");
 
-      const mainLineParts = [`${lifeMeanings[result.life].title} — ${lifeMeanings[result.life].positive}`];
-      if (practicalLine) mainLineParts.push(`（${result.life}＋${practicalLine} 線）`);
-      const birthdayLineParts = [`${birthdayMeanings[result.birthday].title} — ${birthdayMeanings[result.birthday].body}`];
-      if (spiritualLine) birthdayLineParts.push(`（${result.birthday}＋${spiritualLine} 線）`);
+      const outerCore = birthdayMeanings[result.birthday].positive;
+      const outerParts = [outerCore];
+      if (practicalLine) outerParts.push(`（${result.birthday}＋${practicalLine} 線）`);
+      const innerCore = zodiacMeaning
+        ? `追求${zodiacMeaning.title}，${zodiacBullets[0] || ""}`
+        : lifeMeanings[result.life].positive;
+      const innerParts = [innerCore];
+      if (spiritualLine) innerParts.push(`（${zodiacNumber || result.life}＋${spiritualLine} 線）`);
       const talentToolNames = talentParts.map((number) => lifeMeanings[number].title);
-      const talentLine = `由 ${talentParts.join("＋")} 組成，讓你帶著「${talentToolNames.join("、")}」這些原始工具前進。`;
+      const talentLine = `${talentToolNames.join("、")}（${result.talent} 天賦數 = ${talentParts.join("＋")}）`;
 
       fields.reportNumber.textContent = result.life;
       fields.reportTitle.textContent = `${compactDate} 完整數字命理解析`;
@@ -2296,9 +2300,9 @@
           <h4>一、綜合解讀</h4>
           <p>${buildOverviewIntro(result)}</p>
           ${bulletList([
-            `<strong>主命數 ${result.life}：</strong>${mainLineParts.join("")}`,
-            `<strong>生日數 ${result.birthday}：</strong>${birthdayLineParts.join("")}`,
-            `<strong>天賦數 ${result.talent}：</strong>${talentLine}`,
+            `<strong>外在：</strong>${outerParts.join("")}`,
+            `<strong>內在：</strong>${innerParts.join("")}`,
+            `<strong>天賦：</strong>${talentLine}`,
             `<strong>核心課題：</strong>${buildCorePractice(result)}`
           ])}
           <div class="report-callout">💡 ${buildLifeReminder(result)}</div>
