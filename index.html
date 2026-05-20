@@ -2296,13 +2296,6 @@
           <h4>一、核心數字</h4>
 
           <div class="report-subsection">
-            <h5>🌟 天賦數：${result.talent}</h5>
-            <p>出生日期所有數字相加的「原始總和」（${formula} = <strong>${result.talent}</strong>），尚未化簡，保留了你最原始的生命能量。</p>
-            <ul>${talentMeaning}</ul>
-            <p>兩者結合，代表你透過這些原始能量，慢慢走向主命數 ${result.life} 要面對的生命議題。</p>
-          </div>
-
-          <div class="report-subsection">
             <h5>👑 主命數：${result.life}</h5>
             <p>${result.talent} → ${talentFormula} = <strong>${result.life}</strong>，這是你最核心的生命主題。</p>
             ${tableRows(lifeTraitTables[result.life])}
@@ -2317,6 +2310,13 @@
               birthdayMeanings[result.birthday].positive,
               birthdayMeanings[result.birthday].shadow
             ])}
+          </div>
+
+          <div class="report-subsection">
+            <h5>🌟 天賦數：${result.talent}</h5>
+            <p>出生日期所有數字相加的「原始總和」（${formula} = <strong>${result.talent}</strong>），尚未化簡，保留了你最原始的生命能量。</p>
+            <ul>${talentMeaning}</ul>
+            <p>兩者結合，代表你透過這些原始能量，慢慢走向主命數 ${result.life} 要面對的生命議題。</p>
           </div>
 
           ${zodiacMeaning ? `
