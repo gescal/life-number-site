@@ -2282,11 +2282,12 @@
       const spiritualLine = pickLargeLineByCategory(result.lines.large, "spiritual");
       const relationalLine = pickLargeLineByCategory(result.lines.large, "relational");
 
-      const outerParts = [birthdayMeanings[result.birthday].positive];
-      if (practicalLine) outerParts.push(`（${result.birthday}＋${practicalLine} 線）`);
-      const innerParts = [zodiacMeaning ? `追求${zodiacMeaning.title}` : lifeCoreSentence];
-      if (spiritualLine) innerParts.push(`（${zodiacNumber || result.life}＋${spiritualLine} 線）`);
-      const talentLine = `天賦數 ${result.talent} 讓你帶著「${talentParts.map((number) => lifeMeanings[number].title).join("、")}」的工具前進。`;
+      const mainLineParts = [`${lifeMeanings[result.life].title} — ${lifeMeanings[result.life].positive}`];
+      if (practicalLine) mainLineParts.push(`（${result.life}＋${practicalLine} 線）`);
+      const birthdayLineParts = [`${birthdayMeanings[result.birthday].title} — ${birthdayMeanings[result.birthday].body}`];
+      if (spiritualLine) birthdayLineParts.push(`（${result.birthday}＋${spiritualLine} 線）`);
+      const talentToolNames = talentParts.map((number) => lifeMeanings[number].title);
+      const talentLine = `由 ${talentParts.join("＋")} 組成，讓你帶著「${talentToolNames.join("、")}」這些原始工具前進。`;
 
       fields.reportNumber.textContent = result.life;
       fields.reportTitle.textContent = `${compactDate} 完整數字命理解析`;
@@ -2372,9 +2373,9 @@
           <h4>三、綜合解讀</h4>
           <p>${buildOverviewIntro(result)}</p>
           ${bulletList([
-            `<strong>外在：</strong>${outerParts.join("")}`,
-            `<strong>內在：</strong>${innerParts.join("")}`,
-            `<strong>天賦：</strong>${talentLine}`,
+            `<strong>主命數 ${result.life}：</strong>${mainLineParts.join("")}`,
+            `<strong>生日數 ${result.birthday}：</strong>${birthdayLineParts.join("")}`,
+            `<strong>天賦數 ${result.talent}：</strong>${talentLine}`,
             `<strong>核心課題：</strong>${buildCorePractice(result)}`
           ])}
           <div class="report-callout">💡 ${buildLifeReminder(result)}</div>
