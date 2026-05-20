@@ -2282,107 +2282,37 @@
       const spiritualLine = pickLargeLineByCategory(result.lines.large, "spiritual");
       const relationalLine = pickLargeLineByCategory(result.lines.large, "relational");
 
-      const outerCore = birthdayMeanings[result.birthday].positive;
-      const outerParts = [outerCore];
-      if (practicalLine) outerParts.push(`（${result.birthday}＋${practicalLine} 線）`);
-      const innerCore = zodiacMeaning
-        ? `追求${zodiacMeaning.title}，${zodiacBullets[0] || ""}`
-        : lifeMeanings[result.life].positive;
-      const innerParts = [innerCore];
-      if (spiritualLine) innerParts.push(`（${zodiacNumber || result.life}＋${spiritualLine} 線）`);
+      const mainBullet = `${lifeMeanings[result.life].title} — ${lifeMeanings[result.life].positive}`;
+      const birthdayBullet = `${birthdayMeanings[result.birthday].title} — ${birthdayMeanings[result.birthday].body}`;
       const talentToolNames = talentParts.map((number) => lifeMeanings[number].title);
-      const talentLine = `${talentToolNames.join("、")}（${result.talent} 天賦數 = ${talentParts.join("＋")}）`;
+      const talentBullet = `由 ${talentParts.join("＋")} 組成，帶著「${talentToolNames.join("、")}」這些原始工具前進`;
+      const strongestBullet = result.strongest.length
+        ? `${result.strongest.join("、")}（共出現 ${result.counts[result.strongest[0]]} 次）— 放大「${result.strongest.map((number) => lifeMeanings[number].title).join("、")}」的能量`
+        : "分布平均，沒有特別強勢的數字";
+      const formatLineNames = (lines) => lines.map((line) => {
+        const label = lineLabel(line);
+        return `${label}（${lineMeanings[label].name}）`;
+      }).join("、");
+      const largeNamesText = result.lines.large.length ? formatLineNames(result.lines.large) : "無";
+      const smallNamesText = result.lines.small.length ? formatLineNames(result.lines.small) : "無";
+      const lineBullet = lineCount
+        ? `共 ${lineCount} 條 — 大連線 ${result.lines.large.length} 條（${largeNamesText}）、小連線 ${result.lines.small.length} 條（${smallNamesText}）`
+        : "目前沒有形成完整連線";
 
       fields.reportNumber.textContent = result.life;
       fields.reportTitle.textContent = `${compactDate} 完整數字命理解析`;
       fields.fullReport.innerHTML = `
         <section class="report-section">
-          <h4>一、綜合解讀</h4>
+          <h4>綜合解讀</h4>
           <p>${buildOverviewIntro(result)}</p>
           ${bulletList([
-            `<strong>外在：</strong>${outerParts.join("")}`,
-            `<strong>內在：</strong>${innerParts.join("")}`,
-            `<strong>天賦：</strong>${talentLine}`,
-            `<strong>核心課題：</strong>${buildCorePractice(result)}`
+            `<strong>👑 主命數 ${result.life}：</strong>${mainBullet}`,
+            `<strong>🎂 生日數 ${result.birthday}：</strong>${birthdayBullet}`,
+            `<strong>🌟 天賦數 ${result.talent}：</strong>${talentBullet}`,
+            `<strong>🔁 圈數多：</strong>${strongestBullet}`,
+            `<strong>🔗 連線數：</strong>${lineBullet}`
           ])}
           <div class="report-callout">💡 ${buildLifeReminder(result)}</div>
-        </section>
-
-        <section class="report-section">
-          <h4>二、核心數字</h4>
-
-          <div class="report-subsection">
-            <h5>👑 主命數：${result.life}</h5>
-            <p>${result.talent} → ${talentFormula} = <strong>${result.life}</strong>，這是你最核心的生命主題。</p>
-            ${tableRows(lifeTraitTables[result.life])}
-            <div class="report-callout">⚠️ 挑戰面：${cleanChallengeText(lifeMeanings[result.life].shadow)}</div>
-          </div>
-
-          <div class="report-subsection">
-            <h5>🎂 生日數：${result.birthday}</h5>
-            <p>${result.day} 日 → ${result.birthdayParts.join(" + ")} = <strong>${result.birthday}</strong>，代表你在現實生活中展現的特質與起心動念。</p>
-            ${bulletList([
-              birthdayMeanings[result.birthday].body,
-              birthdayMeanings[result.birthday].positive,
-              birthdayMeanings[result.birthday].shadow
-            ])}
-          </div>
-
-          <div class="report-subsection">
-            <h5>🌟 天賦數：${result.talent}</h5>
-            <p>出生日期所有數字相加的「原始總和」（${formula} = <strong>${result.talent}</strong>），尚未化簡，保留了你最原始的生命能量。</p>
-            <ul>${talentMeaning}</ul>
-            <p>兩者結合，代表你透過這些原始能量，慢慢走向主命數 ${result.life} 要面對的生命議題。</p>
-          </div>
-
-          ${zodiacMeaning ? `
-          <div class="report-subsection">
-            <h5>♎ 星座數：${zodiacNumber}</h5>
-            <p>${zodiacName}為西洋星座，對應數字 <strong>${zodiacNumber}</strong>，代表你和外界互動時的外在風格。</p>
-            ${bulletList(zodiacBullets)}
-          </div>
-          ` : ""}
-
-          <div class="report-subsection">
-            <h5>🔁 圈數多：${strongestText}</h5>
-            <p>${result.strongest.length ? `生日 ${compactDate} 中，數字 ${result.strongest.join("、")} 共出現 ${result.counts[result.strongest[0]]} 次，是所有數字中最強勢的。` : "九宮格中音量最大的能量，也就是你最容易被自己使用、也容易被別人感受到的特質。"}</p>
-            ${result.strongest.length === 1 ? tableRows(lifeTraitTables[result.strongest[0]]) : bulletList([strongestDetails])}
-          </div>
-
-          <div class="report-subsection">
-            <h5>🕳️ 空缺數：${emptyList.length ? emptyList.join("、") : "無"}</h5>
-            <p>${emptyList.length ? "所有計算中沒有出現的數字，是你需要後天補強的課題。" : "九宮格 1–9 全部出現過，能量飽滿。"}</p>
-            <ul>${emptyDetails}</ul>
-            ${emptyList.includes(5) ? `<div class="report-callout">空缺 5 特別重要：5 是九宮格中心，代表自由、變化、彈性與放手。空缺 5 的人容易固守舊有模式，人生功課是學習擁抱未知，勇於嘗試新事物。</div>` : ""}
-          </div>
-        </section>
-
-        <section class="report-section">
-          <h4>三、九宮格連線</h4>
-          <p>連線代表能量的流動。三點完整連成一線時，這條能量路徑比較自然；兩點形成小連線時，互動模式已經有基礎，但仍需要中間能量協調。本盤共 <strong>${lineCount}</strong> 條連線（大連線 ${result.lines.large.length} 條、小連線 ${result.lines.small.length} 條）。</p>
-
-          <div class="report-subsection">
-            <h5>✅ 大連線（三點完整連成一線）</h5>
-            ${result.lines.large.length ? result.lines.large.map((line) => {
-              const label = lineLabel(line);
-              const emoji = lineEmojiMap[label] || "🟢";
-              return `
-                <div class="report-subsection" style="margin-left:0">
-                  <h5>${emoji} ${label}｜${lineMeanings[label].name}</h5>
-                  ${bulletList([
-                    lineMeanings[label].desc,
-                    lineMeanings[label].note
-                  ])}
-                </div>
-              `;
-            }).join("") : `<p>目前沒有形成完整大連線，能量比較偏單點發揮。</p>`}
-          </div>
-
-          <div class="report-subsection">
-            <h5>〽️ 小連線（兩點，缺少中間的 5）</h5>
-            ${result.empty.includes(5) && result.lines.small.length ? `<div class="report-callout">所有小連線都因空缺數 5 而無法完整，這更強調了 5（彈性、變化）是你人生最需要修煉的課題。</div>` : ""}
-            ${smallBlocks}
-          </div>
         </section>
 
       `;
