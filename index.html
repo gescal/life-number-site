@@ -1,0 +1,2730 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生命靈數能量排序</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #2f3530;
+      --muted: #71786f;
+      --line: rgba(69, 78, 70, 0.16);
+      --panel: rgba(255, 255, 255, 0.74);
+      --panel-strong: rgba(255, 255, 255, 0.9);
+      --sage: #758777;
+      --sage-dark: #506454;
+      --yellow: #ece3a4;
+      --blue: #c9e1df;
+      --coral: #d9887d;
+      --lavender: #d9d1e8;
+      --shadow: 0 24px 70px rgba(55, 62, 56, 0.18);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(236, 227, 164, 0.58) 0 10%, transparent 28%),
+        radial-gradient(circle at 82% 12%, rgba(201, 225, 223, 0.56) 0 12%, transparent 31%),
+        linear-gradient(135deg, #f5f4ee 0%, #dfe5dc 58%, #d6ddd7 100%);
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .page {
+      position: relative;
+      width: min(1180px, calc(100% - 32px));
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 34px 0;
+      overflow: hidden;
+    }
+
+    .page::before,
+    .page::after {
+      content: "";
+      position: fixed;
+      pointer-events: none;
+      z-index: -1;
+      width: 260px;
+      height: 360px;
+      opacity: 0.68;
+      filter: blur(0.2px);
+      transform: rotate(-28deg);
+      border-radius: 64% 36% 65% 35% / 48% 54% 46% 52%;
+      background: var(--yellow);
+    }
+
+    .page::before {
+      top: 80px;
+      left: calc(50% - 120px);
+    }
+
+    .page::after {
+      right: 10%;
+      bottom: 120px;
+      width: 300px;
+      height: 180px;
+      transform: rotate(0deg);
+      border-radius: 999px 24px 999px 24px;
+      background: var(--blue);
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: minmax(310px, 380px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .brand-mark {
+      display: grid;
+      grid-template-columns: 34px 34px;
+      gap: 5px;
+      width: 73px;
+      transform: rotate(45deg);
+    }
+
+    .petal {
+      width: 34px;
+      height: 34px;
+      border-radius: 80% 8% 80% 8%;
+      background: var(--yellow);
+    }
+
+    .petal:nth-child(2),
+    .petal:nth-child(3) {
+      background: var(--blue);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .input-panel {
+      padding: 22px;
+    }
+
+    .field {
+      display: grid;
+      gap: 10px;
+    }
+
+    label {
+      color: var(--sage-dark);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .date-fields {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
+      gap: 10px;
+    }
+
+    .date-part {
+      display: grid;
+      gap: 6px;
+    }
+
+    .date-part span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      height: 54px;
+      padding: 0 15px;
+      border: 1px solid rgba(70, 82, 72, 0.24);
+      border-radius: 8px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.74);
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 4px rgba(117, 135, 119, 0.18);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 46px;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .primary,
+    .icon-btn {
+      height: 46px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #fff;
+      background: var(--sage-dark);
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .primary {
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .icon-btn {
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      background: #879083;
+    }
+
+    .primary:hover,
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(61, 75, 64, 0.22);
+      background: #455846;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      min-height: 90px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.52);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat strong {
+      position: relative;
+      display: block;
+      margin-top: 8px;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .stat.is-birthday strong {
+      display: inline-grid;
+      place-items: center;
+      width: 48px;
+      height: 44px;
+      color: #7a4f49;
+      isolation: isolate;
+    }
+
+    .stat.is-birthday strong::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      clip-path: polygon(50% 4%, 96% 92%, 4% 92%);
+      background: rgba(217, 136, 125, 0.18);
+      border: 2px solid rgba(217, 136, 125, 0.44);
+    }
+
+    .stat small {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .oil-suggestion {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid rgba(70, 82, 72, 0.14);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(236, 227, 164, 0.2), transparent 42%),
+        rgba(255, 255, 255, 0.5);
+    }
+
+    .oil-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .oil-head strong {
+      display: inline-grid;
+      place-items: center;
+      min-width: 64px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--sage-dark);
+      font-size: 14px;
+    }
+
+    .oil-suggestion h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      color: var(--ink);
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .oil-suggestion h2 small {
+      display: inline-grid;
+      place-items: center;
+      min-height: 24px;
+      padding: 0 9px;
+      border: 1px solid rgba(70, 82, 72, 0.16);
+      border-radius: 999px;
+      color: var(--sage-dark);
+      background: rgba(236, 227, 164, 0.55);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .oil-suggestion p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .oil-list {
+      padding: 12px;
+      border: 1px solid rgba(70, 82, 72, 0.12);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.48);
+    }
+
+    .oil-list span {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--sage-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .oil-list p {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .oil-safety {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .main-panel {
+      padding: 22px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .toolbar h2 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .birth-label {
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: var(--sage-dark);
+      background: rgba(236, 227, 164, 0.68);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: minmax(270px, 360px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .grid-wrap {
+      display: grid;
+      gap: 14px;
+    }
+
+    .nine-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      aspect-ratio: 1;
+      min-width: 0;
+    }
+
+    .cell {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      border: 1px solid rgba(70, 82, 72, 0.18);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.56);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .connection-lines {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .connection-line {
+      stroke: rgba(80, 100, 84, 0.76);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      filter: drop-shadow(0 2px 3px rgba(65, 75, 66, 0.16));
+    }
+
+    .connection-line.small {
+      stroke: rgba(217, 136, 125, 0.78);
+      stroke-width: 1.8;
+      stroke-dasharray: 4 4;
+    }
+
+    .cell.has-count {
+      background:
+        linear-gradient(135deg, rgba(236, 227, 164, 0.42), rgba(255, 255, 255, 0.68)),
+        rgba(255, 255, 255, 0.56);
+    }
+
+    .cell.is-birthday {
+      border-color: rgba(217, 136, 125, 0.62);
+      box-shadow: inset 0 0 0 2px rgba(217, 136, 125, 0.2);
+    }
+
+    .number {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(30px, 6vw, 58px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .rings {
+      position: absolute;
+      inset: 10%;
+      display: grid;
+      place-items: center;
+      z-index: 1;
+    }
+
+    .ring {
+      position: absolute;
+      border: 2px solid rgba(80, 100, 84, 0.35);
+      border-radius: 999px;
+    }
+
+    .ring:nth-child(1) { inset: 18%; }
+    .ring:nth-child(2) { inset: 10%; }
+    .ring:nth-child(3) { inset: 2%; }
+    .ring:nth-child(n+4) { inset: -6%; }
+
+    .triangle {
+      position: absolute;
+      z-index: 1;
+      width: 76%;
+      height: 76%;
+      clip-path: polygon(50% 4%, 96% 92%, 4% 92%);
+      background: rgba(217, 136, 125, 0.2);
+      border: 2px solid rgba(217, 136, 125, 0.48);
+    }
+
+    .badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 3;
+      min-width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--sage);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .star {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 3;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--lavender);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .legend span {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.54);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .ranking {
+      display: grid;
+      gap: 12px;
+    }
+
+    .rank-card {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      min-height: 78px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.56);
+    }
+
+    .rank-index {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--sage-dark);
+      font-weight: 800;
+    }
+
+    .rank-card h3 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .rank-card p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .rank-value {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      z-index: 0;
+      min-width: 58px;
+      text-align: right;
+      font-size: 31px;
+      line-height: 1;
+      font-weight: 800;
+      color: var(--sage-dark);
+    }
+
+    .rank-card.is-birthday .rank-value {
+      width: 58px;
+      height: 52px;
+      text-align: center;
+      color: #7a4f49;
+      isolation: isolate;
+    }
+
+    .rank-card.is-birthday .rank-value::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      clip-path: polygon(50% 4%, 96% 92%, 4% 92%);
+      background: rgba(217, 136, 125, 0.18);
+      border: 2px solid rgba(217, 136, 125, 0.44);
+    }
+
+    .empty-row {
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid rgba(217, 136, 125, 0.28);
+      border-radius: 8px;
+      background: rgba(217, 136, 125, 0.12);
+      color: #78514b;
+      line-height: 1.6;
+    }
+
+    .connection-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .connection-card {
+      min-height: 92px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.56);
+    }
+
+    .connection-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .connection-card strong {
+      display: block;
+      margin-top: 6px;
+      color: var(--sage-dark);
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .connection-card small {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .interpretations {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .interpret-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .full-report {
+      grid-column: 1 / -1;
+    }
+
+    .report-section {
+      padding-top: 18px;
+      margin-top: 18px;
+      border-top: 1px solid rgba(70, 82, 72, 0.14);
+    }
+
+    .report-section:first-of-type {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: 0;
+    }
+
+    .report-section h4 {
+      margin: 0 0 10px;
+      color: var(--sage-dark);
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .report-section p {
+      margin: 8px 0 0;
+      color: #5f685f;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .report-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .report-list div {
+      padding: 10px 12px;
+      border: 1px solid rgba(70, 82, 72, 0.12);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.48);
+      color: #5f685f;
+      line-height: 1.7;
+    }
+
+    .report-list strong {
+      color: var(--sage-dark);
+    }
+
+    .report-subsection {
+      padding: 16px;
+      margin-top: 14px;
+      border: 1px solid rgba(70, 82, 72, 0.12);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.46);
+    }
+
+    .report-subsection h5 {
+      margin: 0 0 10px;
+      color: var(--sage-dark);
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .report-subsection ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: #5f685f;
+      line-height: 1.85;
+    }
+
+    .report-subsection li + li {
+      margin-top: 4px;
+    }
+
+    .report-table {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .report-table-row {
+      display: grid;
+      grid-template-columns: minmax(96px, 0.42fr) minmax(0, 1fr);
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid rgba(70, 82, 72, 0.12);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.56);
+      color: #5f685f;
+      line-height: 1.7;
+    }
+
+    .report-table-row strong {
+      color: var(--sage-dark);
+    }
+
+    .report-callout {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(217, 136, 125, 0.34);
+      border-radius: 8px;
+      color: #687168;
+      background: rgba(217, 136, 125, 0.08);
+      font-weight: 700;
+      line-height: 1.75;
+    }
+
+    .interpret-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .interpret-symbol {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      min-width: 48px;
+      width: auto;
+      height: 48px;
+      padding: 0 10px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--sage-dark);
+      font-size: 24px;
+      font-weight: 800;
+      isolation: isolate;
+    }
+
+    .interpret-symbol.triangle {
+      min-width: 52px;
+      width: 52px;
+      height: 48px;
+      padding: 0;
+      border-radius: 0;
+      color: #7a4f49;
+      background: transparent;
+    }
+
+    .interpret-symbol.triangle::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      clip-path: polygon(50% 4%, 96% 92%, 4% 92%);
+      background: rgba(217, 136, 125, 0.18);
+      border: 2px solid rgba(217, 136, 125, 0.44);
+    }
+
+    .interpret-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .interpret-card h3 {
+      margin: 3px 0 0;
+      font-size: 19px;
+      line-height: 1.25;
+    }
+
+    .interpret-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .meaning-blocks {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meaning-block {
+      padding: 12px;
+      border: 1px solid rgba(70, 82, 72, 0.12);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.44);
+    }
+
+    .meaning-block strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--sage-dark);
+      font-size: 14px;
+    }
+
+    .meaning-block.warning {
+      padding: 18px 20px;
+      border-color: rgba(217, 136, 125, 0.34);
+      background: rgba(217, 136, 125, 0.08);
+    }
+
+    .meaning-block.warning strong {
+      margin-bottom: 12px;
+      color: #7a4f49;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .meaning-block.warning p {
+      color: #687168;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    .line-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .line-group {
+      display: grid;
+      gap: 7px;
+    }
+
+    .line-group + .line-group {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(70, 82, 72, 0.12);
+    }
+
+    .line-group-title {
+      color: var(--sage-dark);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .line-item {
+      display: block;
+      min-height: 0;
+      padding: 0;
+      border: 1px solid rgba(70, 82, 72, 0.12);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.48);
+      overflow: hidden;
+    }
+
+    .line-summary {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+      min-height: 64px;
+      padding: 12px;
+      border: 0;
+      color: inherit;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .line-code {
+      display: grid;
+      place-items: center;
+      width: fit-content;
+      min-width: 58px;
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--sage-dark);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .line-item.small .line-code {
+      background: #a8746d;
+    }
+
+    .line-name {
+      display: block;
+      min-width: 0;
+      color: #39443b;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .line-toggle {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .line-detail {
+      display: none;
+      padding: 0 12px 12px;
+    }
+
+    .line-item.is-open .line-detail {
+      display: block;
+    }
+
+    .line-desc {
+      margin: 0;
+      padding: 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.54);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .line-note {
+      display: block;
+      margin-top: 10px;
+      padding: 14px 16px;
+      border: 1px solid rgba(217, 136, 125, 0.34);
+      border-radius: 8px;
+      color: #687168;
+      background: rgba(217, 136, 125, 0.08);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.75;
+    }
+
+    .line-note::before {
+      content: "提醒";
+      display: block;
+      margin-bottom: 8px;
+      color: #7a4f49;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .line-empty {
+      padding: 9px 10px;
+      border: 1px dashed rgba(70, 82, 72, 0.2);
+      border-radius: 8px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      .shell,
+      .results {
+        grid-template-columns: 1fr;
+      }
+
+      .brand {
+        align-items: flex-start;
+      }
+
+      .toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .birth-label {
+        white-space: normal;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .page {
+        width: min(100% - 20px, 1180px);
+        padding: 18px 0;
+      }
+
+      .brand {
+        display: grid;
+      }
+
+      .input-panel,
+      .main-panel {
+        padding: 16px;
+      }
+
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .date-fields {
+        grid-template-columns: 1fr;
+      }
+
+      .icon-btn {
+        width: 100%;
+      }
+
+      .mini-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .rank-card {
+        grid-template-columns: 42px 1fr;
+      }
+
+      .rank-value {
+        grid-column: 2;
+        text-align: left;
+      }
+
+      .connection-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .interpretations {
+        grid-template-columns: 1fr;
+      }
+
+      .line-code {
+        min-width: 54px;
+        font-size: 15px;
+      }
+
+      .line-summary {
+        grid-template-columns: auto 1fr;
+      }
+
+      .line-toggle {
+        grid-column: 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="brand" aria-label="生命靈數能量排序">
+      <div>
+        <h1>生命靈數能量排序</h1>
+        <p>輸入西元生日，產生你的命數、九宮格與能量順位。</p>
+      </div>
+      <div class="brand-mark" aria-hidden="true">
+        <span class="petal"></span>
+        <span class="petal"></span>
+        <span class="petal"></span>
+        <span class="petal"></span>
+      </div>
+    </section>
+
+    <section class="shell">
+      <aside class="panel input-panel">
+        <form id="birthForm">
+          <div class="field">
+            <label>西元生日</label>
+            <div class="date-fields">
+              <label class="date-part" for="birthYear">
+                <span>年</span>
+                <input id="birthYear" name="birthYear" type="text" value="1990" inputmode="numeric" autocomplete="bday-year" maxlength="4" pattern="[0-9]{4}" required>
+              </label>
+              <label class="date-part" for="birthMonth">
+                <span>月</span>
+                <input id="birthMonth" name="birthMonth" type="text" value="03" inputmode="numeric" autocomplete="bday-month" maxlength="2" pattern="[0-9]{1,2}" required>
+              </label>
+              <label class="date-part" for="birthDay">
+                <span>日</span>
+                <input id="birthDay" name="birthDay" type="text" value="21" inputmode="numeric" autocomplete="bday-day" maxlength="2" pattern="[0-9]{1,2}" required>
+              </label>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="primary" type="submit">計算能量</button>
+            <button class="icon-btn" id="todayBtn" type="button" title="填入今天" aria-label="填入今天">◎</button>
+          </div>
+        </form>
+
+        <div class="mini-stats" aria-live="polite">
+          <div class="stat">
+            <span>天賦數</span>
+            <strong id="talentNumber">25</strong>
+            <small id="talentFormula">1+9+9+0+0+3+2+1</small>
+          </div>
+          <div class="stat">
+            <span>主命數</span>
+            <strong id="lifeNumber">7</strong>
+            <small id="lifeFormula">2+5</small>
+          </div>
+          <div class="stat is-birthday">
+            <span>生日數</span>
+            <strong id="birthdayNumber">3</strong>
+            <small id="birthdayFormula">2+1</small>
+          </div>
+          <div class="stat">
+            <span>星座數</span>
+            <strong id="zodiacNumber">1</strong>
+            <small id="zodiacLabel">牡羊座</small>
+          </div>
+        </div>
+
+        <p class="note">星座日期採常見西洋星座區間；若老師有指定版本，可在程式中微調日期分界。</p>
+
+        <section class="oil-suggestion" aria-label="主命數複方精油建議">
+          <div class="oil-head">
+            <span>主命數複方精油建議</span>
+            <strong id="oilNumber">7 號人</strong>
+          </div>
+          <h2><span id="oilBlend">勇氣百倍</span><small>複方</small></h2>
+          <p id="oilMood">適合想太多、容易卡在分析裡，或需要勇氣面對盲點時使用。</p>
+          <div class="oil-list">
+            <span>相關單方 / 參考成分</span>
+            <p id="oilOils">花梨木、苦橙葉、醒目薰衣草</p>
+          </div>
+          <small class="oil-safety">精油建議僅作香氣與情緒支持參考，這裡不是完整配方比例；請勿食用，外用需稀釋，孕婦、幼童、寵物或特殊體質請先確認安全性。</small>
+        </section>
+      </aside>
+
+      <section class="panel main-panel">
+        <div class="toolbar">
+          <h2>能量頁面</h2>
+          <span class="birth-label" id="birthLabel">1990 / 03 / 21</span>
+        </div>
+
+        <div class="results">
+          <div class="grid-wrap">
+            <div class="nine-grid" id="nineGrid" aria-label="生命靈數九宮格"></div>
+            <div class="legend">
+              <span>圓圈：生日、天賦、主命、星座</span>
+              <span>三角形：生日數</span>
+              <span>星：星座數</span>
+              <span>右下：出現次數</span>
+              <span>綠線：大連線</span>
+              <span>虛線：小連線</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="ranking" id="ranking"></div>
+            <div class="connection-summary">
+              <div class="connection-card">
+                <span>大連線</span>
+                <strong id="largeLines">369</strong>
+                <small id="largeLineCount">共 1 條</small>
+              </div>
+              <div class="connection-card">
+                <span>小連線</span>
+                <strong id="smallLines">NA</strong>
+                <small id="smallLineCount">共 0 條</small>
+              </div>
+            </div>
+            <div class="empty-row" id="emptyNumbers">空缺數：4、6、8</div>
+          </div>
+        </div>
+
+        <section class="interpretations" aria-label="命數解釋">
+          <article class="interpret-card full-report">
+            <div class="interpret-head">
+              <strong class="interpret-symbol" id="reportNumber">8</strong>
+              <div>
+                <span>完整解析</span>
+                <h3 id="reportTitle">1974 / 10 / 13 數字命理解析</h3>
+              </div>
+            </div>
+            <div id="fullReport"></div>
+          </article>
+
+          <article class="interpret-card">
+            <div class="interpret-head">
+              <strong class="interpret-symbol" id="lifeExplainNumber">7</strong>
+              <div>
+                <span>主命數說明</span>
+                <h3 id="lifeExplainTitle">等待計算</h3>
+              </div>
+            </div>
+            <p id="lifeExplainBody">主命數會在這裡以核心主題、正面表現與挑戰面說明。</p>
+            <div class="meaning-blocks">
+              <div class="meaning-block">
+                <strong>正面展現</strong>
+                <p id="lifeExplainPositive">等待計算</p>
+              </div>
+              <div class="meaning-block warning">
+                <strong>反面提醒</strong>
+                <p id="lifeExplainShadow">等待計算</p>
+              </div>
+              <div class="meaning-block">
+                <strong>適合發揮</strong>
+                <p id="lifeExplainGift">等待計算</p>
+              </div>
+              <div class="meaning-block">
+                <strong>成長練習</strong>
+                <p id="lifeExplainGrowth">等待計算</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="interpret-card">
+            <div class="interpret-head">
+              <strong class="interpret-symbol triangle" id="birthdayExplainNumber">3</strong>
+              <div>
+                <span>生日數：起心動念</span>
+                <h3 id="birthdayExplainTitle">等待計算</h3>
+              </div>
+            </div>
+            <p id="birthdayExplainBody">生日數代表起心動念，也就是事情剛發生時，你內在第一個冒出的反應與動機。</p>
+            <div class="meaning-blocks">
+              <div class="meaning-block">
+                <strong>正面展現</strong>
+                <p id="birthdayExplainPositive">反應快、點子多，能用輕鬆方式把想法表達出來。</p>
+              </div>
+              <div class="meaning-block warning">
+                <strong>反面提醒</strong>
+                <p id="birthdayExplainShadow">容易分心、情緒化，或只停在想法而沒有持續完成。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="interpret-card">
+            <div class="interpret-head">
+              <strong class="interpret-symbol" id="talentExplainNumber">--</strong>
+              <div>
+                <span>天賦數：潛在工具</span>
+                <h3 id="talentExplainTitle">等待計算</h3>
+              </div>
+            </div>
+            <p id="talentExplainBody">天賦數會說明主命數是由哪些原始能量組合而成。</p>
+            <div class="meaning-blocks">
+              <div class="meaning-block">
+                <strong>組合能量</strong>
+                <p id="talentExplainPositive">等待計算</p>
+              </div>
+              <div class="meaning-block warning">
+                <strong>提醒</strong>
+                <p id="talentExplainShadow">等待計算</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="interpret-card">
+            <div class="interpret-head">
+              <strong class="interpret-symbol" id="strongExplainNumber">--</strong>
+              <div>
+                <span>圈數多：放大能量</span>
+                <h3 id="strongExplainTitle">等待計算</h3>
+              </div>
+            </div>
+            <p id="strongExplainBody">圈數多會說明命盤中音量較大的數字能量。</p>
+            <div class="meaning-blocks">
+              <div class="meaning-block">
+                <strong>正面展現</strong>
+                <p id="strongExplainPositive">等待計算</p>
+              </div>
+              <div class="meaning-block warning">
+                <strong>反面提醒</strong>
+                <p id="strongExplainShadow">等待計算</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="interpret-card">
+            <div class="interpret-head">
+              <strong class="interpret-symbol" id="lineExplainNumber">3</strong>
+              <div>
+                <span>連線數：能量路徑</span>
+                <h3 id="lineExplainTitle">大連線與小連線</h3>
+              </div>
+            </div>
+            <p id="lineExplainBody">連線表示數字能量可以彼此串接。大連線偏向基本性格與天賦，小連線偏向人際互動與相處模式。</p>
+            <div class="meaning-blocks">
+              <div class="meaning-block">
+                <strong>目前連線</strong>
+                <div class="line-list" id="lineExplainPositive">
+                  <div class="line-group">
+                    <div class="line-group-title">大連線</div>
+                    <div class="line-item">
+                      <span class="line-code">123</span>
+                      <span class="line-name">等待計算</span>
+                    </div>
+                  </div>
+                  <div class="line-group">
+                    <div class="line-group-title">小連線</div>
+                    <div class="line-empty">NA</div>
+                  </div>
+                </div>
+              </div>
+              <div class="meaning-block warning">
+                <strong>提醒</strong>
+                <p id="lineExplainShadow">連線多不一定比較好，代表工具多；連線少也不是不好，通常方向更集中。</p>
+              </div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const form = document.querySelector("#birthForm");
+    const birthYear = document.querySelector("#birthYear");
+    const birthMonth = document.querySelector("#birthMonth");
+    const birthDay = document.querySelector("#birthDay");
+    const todayBtn = document.querySelector("#todayBtn");
+    const grid = document.querySelector("#nineGrid");
+    const ranking = document.querySelector("#ranking");
+
+    const largeLineDefs = [
+      [1, 2, 3],
+      [4, 5, 6],
+      [7, 8, 9],
+      [1, 4, 7],
+      [2, 5, 8],
+      [3, 6, 9],
+      [1, 5, 9],
+      [3, 5, 7]
+    ];
+
+    const smallLineDefs = [
+      [2, 4],
+      [2, 6],
+      [4, 8],
+      [6, 8]
+    ];
+
+    const lineMeanings = {
+      123: {
+        name: "行動執行線",
+        desc: "代表計劃、執行與完成。這條線的人不只是有想法，通常也會想把事情排出步驟、付諸行動，最後做出結果。",
+        note: "容易把自己放進責任位置。提醒是不要只靠硬做，也要確認這件事是不是值得你投入。"
+      },
+      456: {
+        name: "組織執行線",
+        desc: "代表秩序、統籌與落地。適合把混亂的事情整理成制度、流程和可執行的計畫，是團隊裡能撐住結構的人。",
+        note: "太重視流程時，容易變得緊繃或不耐煩。練習保留彈性，會讓執行力更成熟。"
+      },
+      789: {
+        name: "精神理想線",
+        desc: "代表理想、遠見與精神追求。這條線讓人不只滿足於物質成果，還會想知道事情背後的意義、方向與更大的可能性。",
+        note: "理想感強時，容易對現實不耐。提醒是把願景拆成步驟，讓精神追求真的落地。"
+      },
+      147: {
+        name: "意志毅力線",
+        desc: "代表意志、穩定與長期行動。下定決心後不容易放棄，適合長期計畫、創業、專業累積或需要耐力的事。",
+        note: "意志強是優點，但也可能變成硬撐。真正成熟的毅力，包含知道何時調整路線。"
+      },
+      258: {
+        name: "心靈交流線",
+        desc: "代表感受、關係與心智交流。情緒敏銳，重視被理解，也容易在關係中感受到對方沒有說出口的訊息。",
+        note: "感受力強時，容易吸收太多別人的情緒。提醒是建立界線，不必把所有感受都變成自己的責任。"
+      },
+      369: {
+        name: "智慧藝術線",
+        desc: "代表感知、美感、表達與智慧。思考活躍，能把觀察轉成觀點，也適合創作、教育、諮詢、設計或知識傳遞。",
+        note: "想法太多時，容易停在腦內運轉。提醒是把想法寫下來、說出來、做成作品。"
+      },
+      159: {
+        name: "自信服務線",
+        desc: "代表自信、意志與服務。這條線的人常在完成目標、照顧他人或創造影響力時感到有價值。",
+        note: "容易把成就和自我價值綁在一起。提醒是服務不是證明自己，而是讓力量有好的出口。"
+      },
+      357: {
+        name: "人緣邏輯線",
+        desc: "代表反應、邏輯、人緣與獨特見解。容易透過表達、才華、幽默或觀點吸引人，也容易遇到願意幫忙的貴人。",
+        note: "人緣好不等於每段關係都要經營。提醒是選對圈子，讓聰明和表達用在值得的地方。"
+      },
+      24: {
+        name: "合作穩定線",
+        desc: "合作（2）加上穩定（4），代表擅長在固定關係、團隊或夥伴模式中發揮，是可靠的合作者。",
+        note: "太重視穩定時，可能會忍太久。提醒是合作不等於委屈。"
+      },
+      26: {
+        name: "關係責任線",
+        desc: "合作（2）加上責任（6），代表重視關係與承諾，願意為重要的人付出、照顧與修補。",
+        note: "容易把愛和責任綁在一起。提醒是照顧別人之前，也要確認自己還有力氣。"
+      },
+      48: {
+        name: "踏實成就線",
+        desc: "穩定（4）加上成就（8），代表透過努力、紀律和長期累積換來成果，財富或位置多半靠實力打造。",
+        note: "容易相信辛苦才有價值。提醒是也要學會借力、分工和更有效率的方法。"
+      },
+      68: {
+        name: "責任權威線",
+        desc: "責任（6）加上權威（8），代表能在承擔中展現領導力，願意扛事，也容易讓人信服。",
+        note: "越能扛，越要小心什麼都扛。提醒是領導不是一個人承受全部。"
+      }
+    };
+
+    const cellPoints = {
+      1: [16.67, 16.67],
+      2: [50, 16.67],
+      3: [83.33, 16.67],
+      4: [16.67, 50],
+      5: [50, 50],
+      6: [83.33, 50],
+      7: [16.67, 83.33],
+      8: [50, 83.33],
+      9: [83.33, 83.33]
+    };
+
+    const fields = {
+      talentNumber: document.querySelector("#talentNumber"),
+      talentFormula: document.querySelector("#talentFormula"),
+      lifeNumber: document.querySelector("#lifeNumber"),
+      lifeFormula: document.querySelector("#lifeFormula"),
+      birthdayNumber: document.querySelector("#birthdayNumber"),
+      birthdayFormula: document.querySelector("#birthdayFormula"),
+      zodiacNumber: document.querySelector("#zodiacNumber"),
+      zodiacLabel: document.querySelector("#zodiacLabel"),
+      birthLabel: document.querySelector("#birthLabel"),
+      emptyNumbers: document.querySelector("#emptyNumbers"),
+      largeLines: document.querySelector("#largeLines"),
+      largeLineCount: document.querySelector("#largeLineCount"),
+      smallLines: document.querySelector("#smallLines"),
+      smallLineCount: document.querySelector("#smallLineCount"),
+      reportNumber: document.querySelector("#reportNumber"),
+      reportTitle: document.querySelector("#reportTitle"),
+      fullReport: document.querySelector("#fullReport"),
+      lifeExplainNumber: document.querySelector("#lifeExplainNumber"),
+      lifeExplainTitle: document.querySelector("#lifeExplainTitle"),
+      lifeExplainBody: document.querySelector("#lifeExplainBody"),
+      lifeExplainPositive: document.querySelector("#lifeExplainPositive"),
+      lifeExplainShadow: document.querySelector("#lifeExplainShadow"),
+      lifeExplainGift: document.querySelector("#lifeExplainGift"),
+      lifeExplainGrowth: document.querySelector("#lifeExplainGrowth"),
+      birthdayExplainNumber: document.querySelector("#birthdayExplainNumber"),
+      birthdayExplainTitle: document.querySelector("#birthdayExplainTitle"),
+      birthdayExplainBody: document.querySelector("#birthdayExplainBody"),
+      birthdayExplainPositive: document.querySelector("#birthdayExplainPositive"),
+      birthdayExplainShadow: document.querySelector("#birthdayExplainShadow"),
+      talentExplainNumber: document.querySelector("#talentExplainNumber"),
+      talentExplainTitle: document.querySelector("#talentExplainTitle"),
+      talentExplainBody: document.querySelector("#talentExplainBody"),
+      talentExplainPositive: document.querySelector("#talentExplainPositive"),
+      talentExplainShadow: document.querySelector("#talentExplainShadow"),
+      strongExplainNumber: document.querySelector("#strongExplainNumber"),
+      strongExplainTitle: document.querySelector("#strongExplainTitle"),
+      strongExplainBody: document.querySelector("#strongExplainBody"),
+      strongExplainPositive: document.querySelector("#strongExplainPositive"),
+      strongExplainShadow: document.querySelector("#strongExplainShadow"),
+      lineExplainNumber: document.querySelector("#lineExplainNumber"),
+      lineExplainTitle: document.querySelector("#lineExplainTitle"),
+      lineExplainBody: document.querySelector("#lineExplainBody"),
+      lineExplainPositive: document.querySelector("#lineExplainPositive"),
+      lineExplainShadow: document.querySelector("#lineExplainShadow"),
+      oilNumber: document.querySelector("#oilNumber"),
+      oilBlend: document.querySelector("#oilBlend"),
+      oilMood: document.querySelector("#oilMood"),
+      oilOils: document.querySelector("#oilOils")
+    };
+
+    const numberProfiles = {
+      1: {
+        title: "自我與開創",
+        symbols: "獨立、主動、領導、開始、方向感",
+        life: {
+          body: "主命數 1 的核心是獨立與開創。你天生具備自我驅動力，要學會在關鍵時刻自己站出來、自己做決定、自己開路。",
+          positive: "有開創力、行動力與領導感，能在沒有人知道怎麼辦時先抓方向。",
+          shadow: "可能較以自我為中心，容易把求助看成示弱，需注意聽取他人意見。",
+          gift: "適合創業、開案、帶領、銷售、個人品牌，或任何需要第一個推動的角色。",
+          growth: "人生功課是把自我意志變成成熟領導：能帶方向，也能聽見別人的聲音。",
+          traits: [
+            { label: "自我意識", text: "強烈的個人意識與自我驅動力。" },
+            { label: "獨立主見", text: "有主見、不喜歡被控制，不愛照別人的安排走。" },
+            { label: "開創精神", text: "容易走在前面，是天生的開創者與領導者。" },
+            { label: "挑戰面", text: "可能較以自我為中心，需注意聽取他人意見。" }
+          ]
+        },
+        birthday: {
+          title: "獨立行動派",
+          body: "獨立、自信、有主見，做事直接、行動快。",
+          positive: "決斷力強，能快速啟動局面，是天生的開創者。",
+          shadow: "容易急著自己來，忽略協調，可能忽略他人感受。"
+        },
+        empty: "練習主動表達、做決定與承擔開始的責任，不必等別人先開口才行動。",
+        zodiacBullets: [
+          "對外重視方向感與行動主導權",
+          "給人獨立、有衝勁的印象",
+          "喜歡掌握自己的節奏，不愛被安排",
+          "容易站在領導位置，但要練習聽取他人"
+        ]
+      },
+      2: {
+        title: "合作與感受",
+        symbols: "關係、敏感、直覺、協調、陪伴",
+        life: {
+          body: "主命數 2 的核心是關係與感受。你透過人與人之間的互動，學習信任、合作、界線與溫柔的力量。",
+          positive: "敏銳、體貼、善於協調，能讓人感到被理解，也能在衝突中找平衡。",
+          shadow: "太在意別人的感受，容易委屈自己、猶豫不決，或把氣氛責任攬在身上。",
+          gift: "適合諮詢陪伴、客戶關係、人資、行政協調、藝術美感與需要耐心傾聽的場域。",
+          growth: "人生功課是學會溫柔但清楚地說出自己，不把配合變成失去自己。",
+          traits: [
+            { label: "關係敏銳", text: "對氣氛變化高度敏感，在意他人是否舒服。" },
+            { label: "協調能力", text: "擅長在不同立場之間找平衡，是關係裡的潤滑角色。" },
+            { label: "直覺感受", text: "判斷不只看表面，會相信內在的感覺。" },
+            { label: "挑戰面", text: "容易委屈自己，把氣氛責任都攬在身上。" }
+          ]
+        },
+        birthday: {
+          title: "溫柔協調者",
+          body: "溫和、敏感、體貼，是關係裡的潤滑角色。",
+          positive: "懂得照顧他人感受，協調能力強，能讓人感到被理解。",
+          shadow: "太在意對方，容易讓自己的需要往後退。"
+        },
+        empty: "練習感受與傾聽，也練習把自己的需要說清楚，讓合作不是單方面配合。",
+        zodiacBullets: [
+          "對外溫和、有親和力",
+          "重視關係的和諧與細膩",
+          "對他人情緒敏感，容易讀懂氣氛",
+          "容易為他人著想，但要注意自我界線"
+        ]
+      },
+      3: {
+        title: "表達與創意",
+        symbols: "語言、創作、快樂、社交、靈感",
+        life: {
+          body: "主命數 3 的核心是表達與創意。想法不能只放在心裡，要透過語言、作品或行動被看見。",
+          positive: "想像力強、反應快、有感染力，能把沉悶的事情變得有趣。",
+          shadow: "容易分心、情緒化、三分鐘熱度，或說得很精彩但落實不足。",
+          gift: "適合內容創作、設計、表演、教學、社群、公關、行銷，或任何需要語言與創意的舞台。",
+          growth: "人生功課是把靈感變成果，不只分享想法，也要完成作品。",
+          traits: [
+            { label: "表達天賦", text: "想法多、反應快，適合語言、創作、表演、社群。" },
+            { label: "創意流動", text: "能把普通事情變得有趣，能帶動氣氛、產生新點子。" },
+            { label: "情緒感染", text: "情緒容易被看見，有感染力與魅力。" },
+            { label: "挑戰面", text: "容易分心、三分鐘熱度，可能只停在想法。" }
+          ]
+        },
+        birthday: {
+          title: "創意表達者",
+          body: "活潑、樂觀、有創意，是天生的表達者。",
+          positive: "反應快、點子多，能用輕鬆方式打開局面。",
+          shadow: "容易分心或三分鐘熱度，需要練習收尾。"
+        },
+        empty: "練習把想法說出來、寫下來或做出來，讓創意有出口，不要怕表達不完美。",
+        zodiacBullets: [
+          "對外活潑、有表達力",
+          "喜歡熱鬧、社交與分享",
+          "想像力豐富，能把事情變得有趣",
+          "容易被看見，但要小心過度外放"
+        ]
+      },
+      4: {
+        title: "穩定與建構",
+        symbols: "秩序、規劃、責任、基礎、安全感",
+        life: {
+          body: "主命數 4 的核心是建構。你把事情做穩、做實，讓想法變成可依靠的結構，是「建築師」型的人。",
+          positive: "踏實、勤奮、有條理、可靠，能規劃流程、建立制度，把事情一步一步完成。",
+          shadow: "固執、保守、怕變動，容易因為追求安全感而過度緊繃。",
+          gift: "適合營運、工程、財務、專案管理、品質控管、流程設計，或需要長期累積的工作。",
+          growth: "人生功課是在穩定與彈性之間取得平衡，不把所有變化都視為失控。",
+          traits: [
+            { label: "踏實穩重", text: "勤奮、有條理、可靠。" },
+            { label: "建築師數字", text: "擅長規劃與執行，能把抽象想法變成實際計畫。" },
+            { label: "安全感導向", text: "重視穩定，對不確定的事容易感到焦慮。" },
+            { label: "挑戰面", text: "做事一步一步來，不喜歡走捷徑，可能因追求安全感而緊繃。" }
+          ]
+        },
+        birthday: {
+          title: "建築師",
+          body: "踏實、勤奮、有條理、可靠，是「建築師」數字，擅長規劃與執行。",
+          positive: "重視安全感與穩定，做事一步一步來，不喜歡走捷徑。",
+          shadow: "對不確定的事容易感到焦慮，可能因追求安全感而過度緊繃。"
+        },
+        empty: "練習建立順序、時間表和穩定習慣，讓想法有地方落地。",
+        zodiacBullets: [
+          "對外穩重、可信賴",
+          "重視承諾、規則與秩序",
+          "是大家眼中靠得住的人",
+          "對變動敏感，需要明確的安全感"
+        ]
+      },
+      5: {
+        title: "自由與變化",
+        symbols: "彈性、冒險、流動、感官、經驗",
+        life: {
+          body: "主命數 5 的核心是自由與經驗。你透過變化、探索和真實體驗，找到自己的生命彈性。",
+          positive: "適應力好、反應靈活，能在變動中看見機會，也擅長溝通與連結資源。",
+          shadow: "不安定、衝動、怕被限制，可能同時開太多事，或遇到重複就想逃。",
+          gift: "適合旅行、業務、媒體、活動、跨域整合、自由職業、顧問型任務，或需要快速反應的環境。",
+          growth: "人生功課是讓自由有方向，不因怕被綁住而放棄承諾與完成。",
+          traits: [
+            { label: "自由意識", text: "需要空間、變化和新鮮感。" },
+            { label: "探索能力", text: "擅長在不同經驗中學習，越接觸世界越能找到自己的方法。" },
+            { label: "應變速度", text: "遇到突發狀況能快速轉彎，找到其他可能。" },
+            { label: "挑戰面", text: "對承諾與完成沒耐性，容易半途換方向。" }
+          ]
+        },
+        birthday: {
+          title: "自由探索者",
+          body: "活潑、機智、適應力強，喜歡新事物。",
+          positive: "靈活、反應快，能在變化中看見機會。",
+          shadow: "容易衝動或想換方向，對重複與承諾沒耐性。"
+        },
+        empty: "練習變通、嘗試新方法、接受計畫外的變化，不要只待在熟悉的做法裡。",
+        zodiacBullets: [
+          "對外有魅力、能吸引目光",
+          "喜歡舞台、表現與自信展現",
+          "充滿熱情與創造力",
+          "重視個人光芒，但要注意自我中心"
+        ]
+      },
+      6: {
+        title: "責任與關懷",
+        symbols: "照顧、家庭、美感、修復、承諾",
+        life: {
+          body: "主命數 6 的核心是責任與愛。你透過照顧、承諾、美感和關係修復，學習什麼是真正成熟的付出。",
+          positive: "有同理心、責任感與修復力，能讓人感到被照顧、被支持。",
+          shadow: "過度付出、過度擔心，甚至用關心包裝控制，或用高標準要求自己和別人。",
+          gift: "適合教育、照護、療癒、美學、品牌服務、家庭與社群經營，或需要責任感與信任感的角色。",
+          growth: "人生功課是分清楚哪些是你的責任、哪些是別人的課題，照顧別人也要照顧自己。",
+          traits: [
+            { label: "責任意識", text: "容易把身邊的人放在心上，願意承擔、修補問題。" },
+            { label: "家庭與關係", text: "重視關係中的和諧、信任與安定。" },
+            { label: "美感能力", text: "對美、品質、舒適感有敏銳度。" },
+            { label: "挑戰面", text: "容易過度付出，用付出證明自己的價值。" }
+          ]
+        },
+        birthday: {
+          title: "照顧修補者",
+          body: "溫暖、有責任感，重視家庭與關係。",
+          positive: "願意照顧他人，能讓人感到被支持。",
+          shadow: "容易把責任攬在自己身上，或用高標準要求大家。"
+        },
+        empty: "練習照顧自己與承擔責任之間的平衡，不必用付出證明自己的價值。",
+        zodiacBullets: [
+          "對外細心、追求完美",
+          "注重細節、品質與服務",
+          "是會把事情做到位的人",
+          "容易過度要求，需要學會放鬆"
+        ]
+      },
+      7: {
+        title: "探索與智慧",
+        symbols: "真理、分析、直覺、獨處、精神世界",
+        life: {
+          body: "主命數 7 的核心是追求答案。你不接受表面說法，會想理解原因、真相、規律與內在意義。",
+          positive: "觀察力、分析力與直覺都強，能深入問題核心，適合研究、策略、學習與獨立思考。",
+          shadow: "想太多、懷疑、防衛心重，壓力大時會孤僻、冷淡，或只分析不行動。",
+          gift: "適合研究、策略、整理、教學、顧問、技術分析，或需要深度判斷與獨立思考的工作。",
+          growth: "人生功課是保留獨處與研究時間，也學習信任、連結與把理解化為行動。",
+          traits: [
+            { label: "深度思考", text: "不容易接受表面答案，會想知道原因、真相與背後邏輯。" },
+            { label: "觀察洞察", text: "直覺強、觀察力敏銳，適合研究、策略與獨立思考。" },
+            { label: "精神追求", text: "對心理、哲學或神秘事物有興趣，有豐富的精神世界。" },
+            { label: "挑戰面", text: "容易想太多或孤僻，需學習信任與連結。" }
+          ]
+        },
+        birthday: {
+          title: "深思者",
+          body: "深思、內斂、有獨立見解，喜歡安靜思考。",
+          positive: "觀察力強，能看到別人看不到的細節。",
+          shadow: "容易想太多或先懷疑，情緒連結變慢。"
+        },
+        empty: "練習獨立思考、觀察原因，也允許自己慢慢找答案，不必急著相信或否定。",
+        zodiacBullets: [
+          "追求真理、喜歡深度思考與獨處",
+          "直覺強、觀察力敏銳",
+          "靈性傾向明顯，對神秘學、哲學、心理學有興趣",
+          "外表看似冷靜，內心卻有豐富的精神世界"
+        ]
+      },
+      8: {
+        title: "權威與因果",
+        symbols: "權力、財富、資源、成就、因果循環",
+        life: {
+          body: "主命數 8 的核心是面對權力、資源、金錢、責任與因果。生命常會遇到掌握、承擔、交換與回報的課題。",
+          positive: "有指揮力、目標感與資源整合能力，能把人、錢、時間和制度組合成實際成果。",
+          shadow: "過於強硬、控制欲強、太重視輸贏或地位，壓力下容易硬撐，需學習放手與彈性。",
+          gift: "適合管理、商業、投資、談判、組織經營、資源整合，或需要決策與承擔的角色。",
+          growth: "人生功課是讓付出與收穫對等，也讓權力與責任平衡；真正的掌握不是控制一切，而是懂得讓資源流動。",
+          traits: [
+            { label: "權威與領導", text: "天生具備指揮力，適合管理、決策角色。" },
+            { label: "財富意識", text: "對金錢、資源的運用有強烈直覺。" },
+            { label: "目標導向", text: "意志堅定，不輕易妥協。" },
+            { label: "因果法則", text: "8 橫放是無限符號（∞），代表因果循環，人生課題是「付出與收穫要對等」。" }
+          ]
+        },
+        birthday: {
+          title: "目標執行者",
+          body: "果決、有野心、執行力強。",
+          positive: "目標明確，能整合資源把事情做成。",
+          shadow: "容易太在意效率與輸贏，忽略感受與過程。"
+        },
+        empty: "練習面對資源、金錢與成果，建立清楚的界線與目標，不逃避成就也不被成就綁架。",
+        zodiacBullets: [
+          "對外有深度、有重量感",
+          "重視真相、洞察與轉化",
+          "不容易被表象迷惑",
+          "容易給人神秘或難以接近的感覺"
+        ]
+      },
+      9: {
+        title: "整合與人道",
+        symbols: "智慧、慈悲、大局、完成、服務",
+        life: {
+          body: "主命數 9 的核心是整合與放下。你透過經驗、關係、理想和服務，學習把個人生命放進更大的視野。",
+          positive: "視野大、包容力高，能整合經驗並關照群體，適合教育、服務、創作或公益。",
+          shadow: "理想化、界線模糊，因想照顧所有人而耗竭，低潮時可能逃避現實細節。",
+          gift: "適合教育、公益、藝術、身心靈、顧問、社會議題、跨文化與跨領域整合，或能影響群體的工作。",
+          growth: "人生功課是完成與放下，讓理想有實際出口，不用拯救所有人來證明自己的價值。",
+          traits: [
+            { label: "大局視野", text: "容易看見整體脈絡，不只在意個人得失，會思考更大的意義。" },
+            { label: "包容與服務", text: "對人有同理與包容，適合教育、服務、創作、公益。" },
+            { label: "經驗整合", text: "能把過去經驗轉成智慧，適合分享、引導或陪伴他人成長。" },
+            { label: "挑戰面", text: "理想化、界線模糊，可能因想照顧所有人而耗竭。" }
+          ]
+        },
+        birthday: {
+          title: "理想主義者",
+          body: "理想、慈悲、有大愛，重視整體意義。",
+          positive: "包容力強，能整合不同意見，看見更大的可能。",
+          shadow: "容易理想化或太想拯救他人，忽略現實細節。"
+        },
+        empty: "練習放大視野、整合經驗，也學會適時放下，不必把所有事情都變成自己的責任。",
+        zodiacBullets: [
+          "對外有理想、追求遠方",
+          "喜歡探索、學習與擴大視野",
+          "樂觀、直率，渴望自由",
+          "重視意義，但要小心過度理想化"
+        ]
+      }
+    };
+
+    const lifeMeanings = Object.fromEntries(
+      Object.entries(numberProfiles).map(([number, profile]) => [
+        number,
+        {
+          title: profile.title,
+          body: profile.life.body,
+          positive: profile.life.positive,
+          shadow: profile.life.shadow,
+          gift: profile.life.gift,
+          growth: profile.life.growth
+        }
+      ])
+    );
+
+    const lifeTraitTables = Object.fromEntries(
+      Object.entries(numberProfiles).map(([number, profile]) => [number, profile.life.traits])
+    );
+
+    const birthdayMeanings = Object.fromEntries(
+      Object.entries(numberProfiles).map(([number, profile]) => [number, profile.birthday])
+    );
+
+    const emptyPractices = Object.fromEntries(
+      Object.entries(numberProfiles).map(([number, profile]) => [number, profile.empty])
+    );
+
+    const lifeReminderNotes = {
+      1: "你的力量在於敢開始、敢做決定，但這張盤最需要練的不是永遠衝第一，而是把方向說清楚，讓別人也能跟上。",
+      2: "你的力量在於感受細膩、懂得合作，但這張盤最需要練的不是把每個人都照顧好，而是在關係裡保留自己的位置。",
+      3: "你的力量在於表達、創意與感染力，但這張盤最需要練的不是一直有新點子，而是把靈感真的做成作品。",
+      4: "你的力量在於穩定、規劃與可靠，但這張盤最需要練的不是把一切都控制好，而是在變動裡仍然能保持節奏。",
+      5: "你的力量在於自由、變通與探索，但這張盤最需要練的不是一直換新鮮感，而是讓自由有方向、有承諾、有完成。",
+      6: "你的力量在於照顧、責任與修復，但這張盤最需要練的不是扛下所有人的事，而是分清楚愛、責任與界線。",
+      7: "你的力量在於觀察、分析與追問真相，但這張盤最需要練的不是想得更深，而是把理解帶回生活、關係與行動。",
+      8: "你的力量在於掌握資源、做決策與把成果落地，但這張盤最需要修的不是更用力掌控，而是讓權力、責任和回報保持對等。",
+      9: "你的力量在於大局、整合與同理，但這張盤最需要練的不是拯救所有人，而是讓理想落到能完成的行動裡。"
+    };
+
+    const birthdayReminderNotes = {
+      1: "生日數 1 會讓你遇事先站出來，提醒是行動前先確認方向，不必用急著證明自己來推動局面。",
+      2: "生日數 2 會讓你先感受氣氛，提醒是溫柔可以保留，但需求也要說出口。",
+      3: "生日數 3 會讓你先冒出點子，提醒是表達之後要留一點力氣收尾，讓創意不要停在好想法。",
+      4: "生日數 4 會讓你遇事先確認順序，提醒是安排很好用，但臨場調整也要被你視為能力的一部分。",
+      5: "生日數 5 會讓你先找變通，提醒是自由很好，但重要的事仍需要一個能走完的節奏。",
+      6: "生日數 6 會讓你先照顧與修補，提醒是你可以關心，但不必把每件事都變成自己的責任。",
+      7: "生日數 7 會讓你先觀察分析，提醒是看懂原因以後，也要讓自己回到人與人的連結。",
+      8: "生日數 8 會讓你先看資源與結果，提醒是效率重要，但有些關係和情緒不能只用成果衡量。",
+      9: "生日數 9 會讓你先看整體影響，提醒是大局要看，眼前可完成的小步驟也不能忽略。"
+    };
+
+    const oilRecommendations = {
+      1: {
+        blend: "平靜包容",
+        oils: ["羅馬洋甘菊", "高地薰衣草", "岩蘭草", "佛手柑", "苦橙葉"],
+        mood: "適合火氣大、急著往前衝、睡前還停不下來時使用，幫助 1 號人把開創力放慢一點，多一點包容與柔軟。"
+      },
+      2: {
+        blend: "喜悅開心",
+        oils: ["羅馬洋甘菊", "佛手柑", "永久花", "絲柏", "甜橙"],
+        mood: "適合太在意他人、容易被情緒影響或心裡悶悶時使用，幫助 2 號人回到輕盈、溫暖與自我支持。"
+      },
+      3: {
+        blend: "快樂天堂",
+        oils: ["玫瑰天竺葵", "甜橙", "橙花", "雪松", "檸檬香茅"],
+        mood: "適合點子很多卻散掉、容易虎頭蛇尾或情緒低落時使用，幫助 3 號人把創意收回來，重新找到完成的節奏。"
+      },
+      4: {
+        blend: "信心十足",
+        oils: ["葡萄柚", "迷迭香", "絲柏", "紅桔", "甜橙"],
+        mood: "適合害怕改變、擔心失敗或對自己不夠相信時使用，幫助 4 號人穩住安全感，也多一點跨出去的信心。"
+      },
+      5: {
+        blend: "海闊天空",
+        oils: ["杜松漿果", "依蘭", "乳香", "雪松", "廣藿香"],
+        mood: "適合坐不住、想逃離限制或需要冷靜判斷時使用，幫助 5 號人在自由裡保留方向感。"
+      },
+      6: {
+        blend: "光芒萬丈",
+        oils: ["檸檬尤加利", "紅百里香", "葡萄柚", "薄荷", "檸檬"],
+        mood: "適合付出過多、身心疲累或把責任都扛在自己身上時使用，提醒 6 號人照顧別人以前，也要讓自己有光。"
+      },
+      7: {
+        blend: "勇氣百倍",
+        oils: ["羅馬洋甘菊", "岩蘭草", "雪松", "花梨木", "苦橙葉", "醒目薰衣草"],
+        mood: "適合想太多、容易卡在分析裡，或需要勇氣面對盲點時使用，幫助 7 號人把理解帶回行動。"
+      },
+      8: {
+        blend: "解脫釋放",
+        oils: ["高地薰衣草", "快樂鼠尾草", "廣藿香", "檀香", "安息香", "絲柏"],
+        mood: "適合壓力大、控制感太強或不容易說出真實情緒時使用，幫助 8 號人鬆開緊繃，重新看見方向。"
+      },
+      9: {
+        blend: "興高采烈",
+        oils: ["大馬士革玫瑰", "快樂鼠尾草", "永久花", "佛手柑", "天竺葵", "檀香"],
+        mood: "適合理想很多卻感到孤單、挫敗或心力不足時使用，幫助 9 號人把大愛與夢想落回自己的力量。"
+      }
+    };
+
+    const zodiacs = [
+      { name: "水瓶座", number: 2, start: [1, 20], end: [2, 18] },
+      { name: "雙魚座", number: 3, start: [2, 19], end: [3, 20] },
+      { name: "牡羊座", number: 1, start: [3, 21], end: [4, 19] },
+      { name: "金牛座", number: 2, start: [4, 20], end: [5, 20] },
+      { name: "雙子座", number: 3, start: [5, 21], end: [6, 20] },
+      { name: "巨蟹座", number: 4, start: [6, 21], end: [7, 22] },
+      { name: "獅子座", number: 5, start: [7, 23], end: [8, 22] },
+      { name: "處女座", number: 6, start: [8, 23], end: [9, 22] },
+      { name: "天秤座", number: 7, start: [9, 23], end: [10, 22] },
+      { name: "天蠍座", number: 8, start: [10, 23], end: [11, 21] },
+      { name: "射手座", number: 9, start: [11, 22], end: [12, 21] },
+      { name: "摩羯座", number: 1, start: [12, 22], end: [1, 19] }
+    ];
+
+    function digitSumParts(value) {
+      return String(value)
+        .replace(/\D/g, "")
+        .split("")
+        .map(Number);
+    }
+
+    function reduceToSingle(value) {
+      let current = Number(value);
+      while (current > 9) {
+        current = digitSumParts(current).reduce((sum, number) => sum + number, 0);
+      }
+      return current;
+    }
+
+    function formulaFor(value) {
+      return digitSumParts(value).join("+") || "0";
+    }
+
+    function inRange(month, day, start, end) {
+      const current = month * 100 + day;
+      const from = start[0] * 100 + start[1];
+      const to = end[0] * 100 + end[1];
+      if (from <= to) return current >= from && current <= to;
+      return current >= from || current <= to;
+    }
+
+    function getZodiac(month, day) {
+      return zodiacs.find((zodiac) => inRange(month, day, zodiac.start, zodiac.end));
+    }
+
+    function formatDateParts(year, month, day) {
+      return `${year} / ${String(month).padStart(2, "0")} / ${String(day).padStart(2, "0")}`;
+    }
+
+    function onlyDigits(value) {
+      return String(value).replace(/\D/g, "");
+    }
+
+    function getDateValue() {
+      const year = onlyDigits(birthYear.value);
+      const month = onlyDigits(birthMonth.value).padStart(2, "0");
+      const day = onlyDigits(birthDay.value).padStart(2, "0");
+      if (year.length !== 4 || month.length !== 2 || day.length !== 2) return "";
+      return `${year}-${month}-${day}`;
+    }
+
+    function setDateFields(date) {
+      birthYear.value = String(date.getFullYear());
+      birthMonth.value = String(date.getMonth() + 1).padStart(2, "0");
+      birthDay.value = String(date.getDate()).padStart(2, "0");
+    }
+
+    function isValidDate(year, month, day) {
+      const date = new Date(year, month - 1, day);
+      return date.getFullYear() === year
+        && date.getMonth() === month - 1
+        && date.getDate() === day;
+    }
+
+    function lineLabel(line) {
+      return line.join("");
+    }
+
+    function titledNumber(number) {
+      return `${number} ${lifeMeanings[number].title}`;
+    }
+
+    function naturalList(items) {
+      if (!items.length) return "";
+      if (items.length === 1) return items[0];
+      if (items.length === 2) return `${items[0]}，也有一點${items[1]}`;
+      return `${items.slice(0, -1).join("、")}，也有一點${items[items.length - 1]}`;
+    }
+
+    function describeTalent(result) {
+      const parts = digitSumParts(result.talent).filter((number) => number >= 1 && number <= 9);
+      const partText = parts.length ? parts.map(titledNumber).join("、") : titledNumber(result.life);
+      const partTitles = parts.map((number) => lifeMeanings[number].title);
+      const firstPart = parts[0] ? lifeMeanings[parts[0]].title : "";
+      const secondPart = parts[1] ? lifeMeanings[parts[1]].title : "";
+      const comboOpening = parts.length >= 2
+        ? `你的天賦數是 ${result.talent}，我會先把它看成 ${parts[0]} 的「${firstPart}」加上 ${parts[1]} 的「${secondPart}」。`
+        : `你的天賦數是 ${result.talent}，它跟主命數 ${result.life} 的方向很接近。`;
+      return {
+        title: `${parts.join(" + ")} 形成 ${result.life}`,
+        body: `${comboOpening} 所以你不是一開始就直接變成 ${result.life}，而是透過「${naturalList(partTitles)}」，慢慢走到主命數 ${result.life} 的「${lifeMeanings[result.life].title}」。`,
+        positive: `這組天賦好用的地方是：你遇到事情時，不只會用單一角度看，而是會先拿出「${partText}」這些工具來試。用得順的時候，會讓你的主命數 ${result.life} 更立體。`,
+        shadow: `要留意的是，天賦數有時也會讓你內在有拉扯。像 ${parts.map((number) => `${number} 想要${lifeMeanings[number].title}`).join("、")}，不一定每次都同方向；所以解讀時先看主命數，再看天賦數怎麼幫你、也怎麼讓你想太多。`
+      };
+    }
+
+    function describeStrongest(result) {
+      const count = result.strongest.length ? result.counts[result.strongest[0]] : 0;
+      const strongestText = result.strongest.length ? result.strongest.join("、") : "無";
+      const title = result.strongest.length
+        ? result.strongest.map(titledNumber).join("、")
+        : "沒有明顯重複能量";
+      const strongestTitles = result.strongest.map((number) => lifeMeanings[number].title);
+      const positive = result.strongest.length
+        ? `這幾個數字很像你手邊最常拿出來用的工具。${strongestText} 多，代表 ${naturalList(strongestTitles)} 會比較容易被別人感覺到；你不用刻意演，它就會自然跑出來。`
+        : "你的能量分布比較平均，沒有某一個數字特別搶戲。這種盤要回頭看主命數和連線，才會比較準。";
+      const shadow = result.strongest.length
+        ? `但圈數多也不是永遠加分，它有點像慣用手：順的時候很快，不順的時候也容易一直用老方法。當你卡住時，可以問自己：我是不是又只用 ${strongestText} 的方式在處理？`
+        : "沒有特別多的圈數不代表弱，比較像沒有某一種固定反應特別強，反而有空間看情境調整。";
+      return {
+        title,
+        body: `圈數最多的是 ${strongestText}，目前各出現 ${count} 次。你可以把它想成命盤裡音量比較大的聲音，不一定是全部的你，但確實比較常出現。`,
+        positive,
+        shadow
+      };
+    }
+
+    function formatLineList(lines) {
+      if (!lines.length) return "NA";
+      return lines
+        .map((line) => {
+          const label = lineLabel(line);
+          return `${label}（${lineMeanings[label].name}）`;
+        })
+        .join("、");
+    }
+
+    function createLineGroup(title, lines, type) {
+      const group = document.createElement("div");
+      group.className = "line-group";
+
+      const heading = document.createElement("div");
+      heading.className = "line-group-title";
+      heading.textContent = title;
+      group.appendChild(heading);
+
+      if (!lines.length) {
+        const empty = document.createElement("div");
+        empty.className = "line-empty";
+        empty.textContent = "NA";
+        group.appendChild(empty);
+        return group;
+      }
+
+      lines.forEach((line) => {
+        const label = lineLabel(line);
+        const item = document.createElement("div");
+        item.className = `line-item ${type}`;
+
+        const summary = document.createElement("button");
+        summary.className = "line-summary";
+        summary.type = "button";
+        summary.setAttribute("aria-expanded", "false");
+
+        const code = document.createElement("span");
+        code.className = "line-code";
+        code.textContent = label;
+
+        const name = document.createElement("span");
+        name.className = "line-name";
+        name.textContent = lineMeanings[label].name;
+
+        const toggle = document.createElement("span");
+        toggle.className = "line-toggle";
+        toggle.textContent = "看提醒";
+
+        const detail = document.createElement("div");
+        detail.className = "line-detail";
+
+        const desc = document.createElement("p");
+        desc.className = "line-desc";
+        desc.textContent = lineMeanings[label].desc;
+
+        const note = document.createElement("span");
+        note.className = "line-note";
+        note.textContent = lineMeanings[label].note;
+
+        summary.append(code, name, toggle);
+        detail.append(desc, note);
+        summary.addEventListener("click", () => {
+          const isOpen = item.classList.toggle("is-open");
+          summary.setAttribute("aria-expanded", String(isOpen));
+          toggle.textContent = isOpen ? "收合" : "看提醒";
+        });
+
+        item.append(summary, detail);
+        group.appendChild(item);
+      });
+
+      return group;
+    }
+
+    function renderLineList(result) {
+      fields.lineExplainPositive.innerHTML = "";
+      fields.lineExplainPositive.append(
+        createLineGroup("大連線", result.lines.large, "large"),
+        createLineGroup("小連線", result.lines.small, "small")
+      );
+    }
+
+    function describeLines(result) {
+      const largeText = formatLineList(result.lines.large);
+      const smallText = formatLineList(result.lines.small);
+      const total = result.lines.large.length + result.lines.small.length;
+      return {
+        title: total ? `共 ${total} 條連線` : "目前沒有連線",
+        body: total
+          ? `你的盤裡有 ${total} 條連線。連線就像數字之間有路可以走，不是只有單點能量，而是幾個特質會自動串在一起。`
+          : "目前盤裡沒有形成完整連線。這不代表不好，比較像能量是分散成單點，需要後天透過學習、環境或習慣慢慢把路接起來。",
+        positive: total
+          ? `目前看到的是：大連線 ${largeText}；小連線 ${smallText}。大連線比較像你自然呈現的性格主軸，小連線比較像你跟人互動時會冒出來的相處方式。`
+          : "沒有連線的人，有時反而比較不會被固定模式綁住。你可以從空缺數或最想培養的特質開始，慢慢補出自己的路。",
+        shadow: total >= 4
+          ? "連線多的人通常工具多、反應快、學東西也容易串起來；但也可能什麼都會一點，最後反而不知道要專心在哪裡。"
+          : "連線少的人不是少了什麼，而是能量比較集中。優點是方向單純，提醒是不要只待在熟悉的那條路，沒連到的地方可以當作後天練習題。"
+      };
+    }
+
+    function buildEmptyReminder(result) {
+      if (!result.empty.length) {
+        return "這張盤沒有空缺數，能量很滿；真正要練的是聚焦，不是同時把所有特質都開到最大。";
+      }
+
+      if (result.empty.includes(5)) {
+        return "空缺 5 是很重要的後天練習：當事情不照計畫走時，先練習換方法，而不是立刻判定失控。";
+      }
+
+      const firstEmpty = result.empty[0];
+      return `空缺 ${result.empty.join("、")} 可以當作後天練習題，先從 ${firstEmpty} 的功課開始：${emptyPractices[firstEmpty]}`;
+    }
+
+    function buildLineReminder(result) {
+      const largeLabels = result.lines.large.map(lineLabel);
+      const smallLabels = result.lines.small.map(lineLabel);
+
+      if (largeLabels.length >= 3) {
+        return `大連線 ${largeLabels.slice(0, 3).join("、")} 等路徑已經很明顯，代表你的能量容易自己串起來；越是這樣，越要挑重點使用，不要每條線都同時用力。`;
+      }
+
+      if (largeLabels.length) {
+        const mainLine = largeLabels[0];
+        return `大連線 ${largeLabels.join("、")} 是目前最自然的能量路徑，尤其 ${mainLine} 的「${lineMeanings[mainLine].name}」會比較像你遇事時常用的能力。`;
+      }
+
+      if (smallLabels.length) {
+        return `目前以小連線 ${smallLabels.join("、")} 為主，代表某些能力已經有基礎，但還需要中間能量協調，才會從反應變成穩定天賦。`;
+      }
+
+      return "目前沒有明顯連線，這不是弱，而是能量比較分散；解讀時要回到主命數、生日數和空缺數，看後天要先補哪一塊。";
+    }
+
+    function buildLifeReminder(result) {
+      return [
+        lifeReminderNotes[result.life],
+        birthdayReminderNotes[result.birthday],
+        buildLineReminder(result),
+        buildEmptyReminder(result)
+      ].join("");
+    }
+
+    function trimSentenceEnd(text) {
+      return text.replace(/[。！？!?.]+$/, "");
+    }
+
+    function cleanChallengeText(text) {
+      return text.replace(/^挑戰面是/, "");
+    }
+
+    function buildCorePractice(result) {
+      if (!result.empty.length) {
+        return "在能量充足時學會聚焦與取捨。";
+      }
+
+      const firstEmpty = result.empty[0];
+      const firstPractice = trimSentenceEnd(emptyPractices[firstEmpty]);
+      if (result.empty.length === 1) {
+        return `學習補足空缺 ${firstEmpty}：${firstPractice}。`;
+      }
+
+      return `學習補足空缺 ${result.empty.join("、")}；先從 ${firstEmpty} 開始：${firstPractice}，其他空缺再依生活情境慢慢練。`;
+    }
+
+    const lineEmojiMap = {
+      123: "🔴", 456: "🟠", 789: "🟡",
+      147: "🟢", 258: "🔵", 369: "🟣",
+      159: "🩷", 357: "⚪️"
+    };
+
+    function buildOverviewIntro(result) {
+      const talentTitles = digitSumParts(result.talent)
+        .filter((number) => number >= 1 && number <= 9)
+        .map((number) => lifeMeanings[number].title);
+      const talentText = talentTitles.length ? talentTitles.join("、") : lifeMeanings[result.life].title;
+      const lifeBody = lifeMeanings[result.life].body.replace(`主命數 ${result.life} 的核心`, "它的核心");
+      const strongestText = result.strongest.length
+        ? `圈數多的「${result.strongest.join("、")}」會讓某些反應特別容易被看見`
+        : "圈數分布平均，表示沒有某一種反應特別壓過其他能量";
+
+      return `這張盤先看主命數 ${result.life}：${lifeBody}生日數 ${result.birthday} 代表你遇事時的第一個反應，會比較像「${birthdayMeanings[result.birthday].title}」。天賦數 ${result.talent} 則說明你是透過「${talentText}」這些原始工具，慢慢走向主命數 ${result.life} 的生命議題；${strongestText}。`;
+    }
+
+    function pickLargeLineByCategory(largeLines, category) {
+      const groups = {
+        practical: ["123", "456", "147"],
+        spiritual: ["789", "369", "159"],
+        relational: ["258", "357"]
+      };
+      const target = groups[category] || [];
+      const found = largeLines.find((line) => target.includes(lineLabel(line)));
+      return found ? lineLabel(found) : null;
+    }
+
+    function renderFullReport(result) {
+      const talentParts = digitSumParts(result.talent).filter((number) => number >= 1 && number <= 9);
+      const strongestText = result.strongest.length ? result.strongest.join("、") : "沒有明顯重複數";
+      const formula = result.allDigits.join(" + ");
+      const talentFormula = digitSumParts(result.talent).join(" + ");
+      const compactDate = `${result.year}/${String(result.month).padStart(2, "0")}/${String(result.day).padStart(2, "0")}`;
+      const bulletList = (items) => `<ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+      const tableRows = (items) => `
+        <div class="report-table">
+          ${items.map((item) => `
+            <div class="report-table-row">
+              <strong>${item.label}</strong>
+              <span>${item.text}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      const lineBlock = (line) => {
+        const label = lineLabel(line);
+        return `
+          <div class="report-subsection">
+            <h5>${label}｜${lineMeanings[label].name}</h5>
+            ${bulletList([
+              lineMeanings[label].desc,
+              lineMeanings[label].note
+            ])}
+          </div>
+        `;
+      };
+      const largeBlocks = result.lines.large.length
+        ? result.lines.large.map(lineBlock).join("")
+        : `<p>目前沒有形成完整大連線，能量比較偏單點發揮。</p>`;
+      const smallBlocks = result.lines.small.length
+        ? tableRows(result.lines.small.map((line) => {
+          const label = lineLabel(line);
+          return {
+            label,
+            text: `${lineMeanings[label].name}：${lineMeanings[label].desc}`
+          };
+        }))
+        : `<p>目前沒有形成小連線，互動模式可回到生日數與圈數多觀察。</p>`;
+      const strongestDetails = result.strongest.length
+        ? result.strongest.map((number) => `數字 ${number} 共出現 ${result.counts[number]} 次，會放大「${lifeMeanings[number].title}」的能量。`).join(" ")
+        : "沒有特別明顯的重複數，整體能量較平均。";
+      const lineCount = result.lines.large.length + result.lines.small.length;
+      const lineSummary = [
+        result.lines.large.length ? `大連線 ${result.lines.large.map(lineLabel).join("、")}` : "大連線 NA",
+        result.lines.small.length ? `小連線 ${result.lines.small.map(lineLabel).join("、")}` : "小連線 NA"
+      ].join("；");
+      const lifeTraits = lifeTraitTables[result.life];
+      const lifeCoreSentence = lifeTraits.slice(0, 3).map((trait) => `${trait.label}：${trait.text}`).join(" ");
+      const talentMeaning = talentParts.length
+        ? talentParts.map((number) => `<li><strong>${number}</strong> 象徵${lifeMeanings[number].title}：${lifeMeanings[number].positive}</li>`).join("")
+        : `<li><strong>${result.life}</strong> 能量集中在主命數本身。</li>`;
+
+      const zodiacName = result.zodiac ? result.zodiac.name : "";
+      const zodiacNumber = result.zodiac ? result.zodiac.number : null;
+      const zodiacMeaning = zodiacNumber ? lifeMeanings[zodiacNumber] : null;
+      const zodiacBullets = zodiacNumber ? numberProfiles[zodiacNumber].zodiacBullets : [];
+      const emptyList = result.empty;
+      const emptyDetails = emptyList.length
+        ? emptyList.map((number) => `<li><strong>${number}</strong> 象徵${lifeMeanings[number].title}：${emptyPractices[number]}</li>`).join("")
+        : `<li>九宮格 1–9 能量全部出現過，沒有明顯空缺，重點會放在聚焦與取捨。</li>`;
+
+      const largeLinesLabels = result.lines.large.map(lineLabel);
+      const practicalLine = pickLargeLineByCategory(result.lines.large, "practical");
+      const spiritualLine = pickLargeLineByCategory(result.lines.large, "spiritual");
+      const relationalLine = pickLargeLineByCategory(result.lines.large, "relational");
+
+      const outerParts = [birthdayMeanings[result.birthday].positive];
+      if (practicalLine) outerParts.push(`（${result.birthday}＋${practicalLine} 線）`);
+      const innerParts = [zodiacMeaning ? `追求${zodiacMeaning.title}` : lifeCoreSentence];
+      if (spiritualLine) innerParts.push(`（${zodiacNumber || result.life}＋${spiritualLine} 線）`);
+      const talentLine = `天賦數 ${result.talent} 讓你帶著「${talentParts.map((number) => lifeMeanings[number].title).join("、")}」的工具前進。`;
+
+      fields.reportNumber.textContent = result.life;
+      fields.reportTitle.textContent = `${compactDate} 完整數字命理解析`;
+      fields.fullReport.innerHTML = `
+        <section class="report-section">
+          <h4>一、核心數字</h4>
+
+          <div class="report-subsection">
+            <h5>🌟 天賦數：${result.talent}</h5>
+            <p>出生日期所有數字相加的「原始總和」（${formula} = <strong>${result.talent}</strong>），尚未化簡，保留了你最原始的生命能量。</p>
+            <ul>${talentMeaning}</ul>
+            <p>兩者結合，代表你透過這些原始能量，慢慢走向主命數 ${result.life} 要面對的生命議題。</p>
+          </div>
+
+          <div class="report-subsection">
+            <h5>👑 主命數：${result.life}</h5>
+            <p>${result.talent} → ${talentFormula} = <strong>${result.life}</strong>，這是你最核心的生命主題。</p>
+            ${tableRows(lifeTraitTables[result.life])}
+            <div class="report-callout">⚠️ 挑戰面：${cleanChallengeText(lifeMeanings[result.life].shadow)}</div>
+          </div>
+
+          <div class="report-subsection">
+            <h5>🎂 生日數：${result.birthday}</h5>
+            <p>${result.day} 日 → ${result.birthdayParts.join(" + ")} = <strong>${result.birthday}</strong>，代表你在現實生活中展現的特質與起心動念。</p>
+            ${bulletList([
+              birthdayMeanings[result.birthday].body,
+              birthdayMeanings[result.birthday].positive,
+              birthdayMeanings[result.birthday].shadow
+            ])}
+          </div>
+
+          ${zodiacMeaning ? `
+          <div class="report-subsection">
+            <h5>♎ 星座數：${zodiacNumber}</h5>
+            <p>${zodiacName}為西洋星座，對應數字 <strong>${zodiacNumber}</strong>，代表你和外界互動時的外在風格。</p>
+            ${bulletList(zodiacBullets)}
+          </div>
+          ` : ""}
+
+          <div class="report-subsection">
+            <h5>🔁 圈數多：${strongestText}</h5>
+            <p>${result.strongest.length ? `生日 ${compactDate} 中，數字 ${result.strongest.join("、")} 共出現 ${result.counts[result.strongest[0]]} 次，是所有數字中最強勢的。` : "九宮格中音量最大的能量，也就是你最容易被自己使用、也容易被別人感受到的特質。"}</p>
+            ${result.strongest.length === 1 ? tableRows(lifeTraitTables[result.strongest[0]]) : bulletList([strongestDetails])}
+          </div>
+
+          <div class="report-subsection">
+            <h5>🕳️ 空缺數：${emptyList.length ? emptyList.join("、") : "無"}</h5>
+            <p>${emptyList.length ? "所有計算中沒有出現的數字，是你需要後天補強的課題。" : "九宮格 1–9 全部出現過，能量飽滿。"}</p>
+            <ul>${emptyDetails}</ul>
+            ${emptyList.includes(5) ? `<div class="report-callout">空缺 5 特別重要：5 是九宮格中心，代表自由、變化、彈性與放手。空缺 5 的人容易固守舊有模式，人生功課是學習擁抱未知，勇於嘗試新事物。</div>` : ""}
+          </div>
+        </section>
+
+        <section class="report-section">
+          <h4>二、九宮格連線</h4>
+          <p>連線代表能量的流動。三點完整連成一線時，這條能量路徑比較自然；兩點形成小連線時，互動模式已經有基礎，但仍需要中間能量協調。本盤共 <strong>${lineCount}</strong> 條連線（大連線 ${result.lines.large.length} 條、小連線 ${result.lines.small.length} 條）。</p>
+
+          <div class="report-subsection">
+            <h5>✅ 大連線（三點完整連成一線）</h5>
+            ${result.lines.large.length ? result.lines.large.map((line) => {
+              const label = lineLabel(line);
+              const emoji = lineEmojiMap[label] || "🟢";
+              return `
+                <div class="report-subsection" style="margin-left:0">
+                  <h5>${emoji} ${label}｜${lineMeanings[label].name}</h5>
+                  ${bulletList([
+                    lineMeanings[label].desc,
+                    lineMeanings[label].note
+                  ])}
+                </div>
+              `;
+            }).join("") : `<p>目前沒有形成完整大連線，能量比較偏單點發揮。</p>`}
+          </div>
+
+          <div class="report-subsection">
+            <h5>〽️ 小連線（兩點，缺少中間的 5）</h5>
+            ${result.empty.includes(5) && result.lines.small.length ? `<div class="report-callout">所有小連線都因空缺數 5 而無法完整，這更強調了 5（彈性、變化）是你人生最需要修煉的課題。</div>` : ""}
+            ${smallBlocks}
+          </div>
+        </section>
+
+        <section class="report-section">
+          <h4>三、綜合解讀</h4>
+          <p>${buildOverviewIntro(result)}</p>
+          ${bulletList([
+            `<strong>外在：</strong>${outerParts.join("")}`,
+            `<strong>內在：</strong>${innerParts.join("")}`,
+            `<strong>天賦：</strong>${talentLine}`,
+            `<strong>核心課題：</strong>${buildCorePractice(result)}`
+          ])}
+          <div class="report-callout">💡 ${buildLifeReminder(result)}</div>
+        </section>
+
+      `;
+    }
+
+    function detectLines(counts) {
+      const hasNumber = (number) => counts[number] > 0;
+      return {
+        large: largeLineDefs.filter((line) => line.every(hasNumber)),
+        small: smallLineDefs.filter((line) => line.every(hasNumber))
+      };
+    }
+
+    function calculate(dateValue) {
+      const [year, month, day] = dateValue.split("-").map(Number);
+      if (!isValidDate(year, month, day)) return null;
+      const dateDigits = `${year}${String(month).padStart(2, "0")}${String(day).padStart(2, "0")}`;
+      const allDigits = digitSumParts(dateDigits);
+      const talent = allDigits.reduce((sum, number) => sum + number, 0);
+      const life = reduceToSingle(talent);
+      const birthdayParts = digitSumParts(String(day).padStart(2, "0"));
+      const birthday = reduceToSingle(day);
+      const zodiac = getZodiac(month, day);
+      const counts = Object.fromEntries(Array.from({ length: 9 }, (_, index) => [index + 1, 0]));
+      const gridDigits = [
+        ...allDigits,
+        ...digitSumParts(talent),
+        life,
+        zodiac.number
+      ];
+
+      gridDigits.forEach((number) => {
+        if (number >= 1 && number <= 9) counts[number] += 1;
+      });
+
+      const countValues = Object.values(counts);
+      const maxCount = Math.max(...countValues);
+      const strongest = Object.entries(counts)
+        .filter(([, count]) => count === maxCount && count > 0)
+        .map(([number]) => Number(number));
+      const empty = Object.entries(counts)
+        .filter(([, count]) => count === 0)
+        .map(([number]) => Number(number));
+      const lines = detectLines(counts);
+
+      return {
+        year,
+        month,
+        day,
+        dateDigits,
+        allDigits,
+        talent,
+        life,
+        birthday,
+        birthdayParts,
+        zodiac,
+        counts,
+        strongest,
+        empty,
+        lines
+      };
+    }
+
+    function createLineSvg(result) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "connection-lines");
+      svg.setAttribute("viewBox", "0 0 100 100");
+      svg.setAttribute("aria-hidden", "true");
+
+      const drawLine = (line, type) => {
+        const first = cellPoints[line[0]];
+        const last = cellPoints[line[line.length - 1]];
+        const element = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        element.setAttribute("class", `connection-line ${type}`);
+        element.setAttribute("x1", first[0]);
+        element.setAttribute("y1", first[1]);
+        element.setAttribute("x2", last[0]);
+        element.setAttribute("y2", last[1]);
+        svg.appendChild(element);
+      };
+
+      result.lines.large.forEach((line) => drawLine(line, "large"));
+      result.lines.small.forEach((line) => drawLine(line, "small"));
+      return svg;
+    }
+
+    function renderGrid(result) {
+      grid.innerHTML = "";
+      for (let number = 1; number <= 9; number += 1) {
+        const count = result.counts[number];
+        const cell = document.createElement("div");
+        cell.className = [
+          "cell",
+          count > 0 ? "has-count" : "",
+          number === result.birthday ? "is-birthday" : ""
+        ].join(" ").trim();
+
+        const rings = document.createElement("div");
+        rings.className = "rings";
+        for (let index = 0; index < Math.min(count, 4); index += 1) {
+          const ring = document.createElement("span");
+          ring.className = "ring";
+          rings.appendChild(ring);
+        }
+        cell.appendChild(rings);
+
+        if (number === result.birthday) {
+          const triangle = document.createElement("span");
+          triangle.className = "triangle";
+          cell.appendChild(triangle);
+        }
+
+        if (number === result.zodiac.number) {
+          const star = document.createElement("span");
+          star.className = "star";
+          star.textContent = "星";
+          cell.appendChild(star);
+        }
+
+        const value = document.createElement("span");
+        value.className = "number";
+        value.textContent = number;
+        cell.appendChild(value);
+
+        if (count > 0) {
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent = count;
+          cell.appendChild(badge);
+        }
+
+        grid.appendChild(cell);
+      }
+      grid.appendChild(createLineSvg(result));
+    }
+
+    function renderRanking(result) {
+      const strongestText = result.strongest.length
+        ? result.strongest.join("、")
+        : "無";
+      const items = [
+        {
+          title: "主命數",
+          value: result.life,
+          text: "整體生命主軸"
+        },
+        {
+          title: "生日數",
+          value: result.birthday,
+          text: "起心動念"
+        },
+        {
+          title: "天賦數",
+          value: result.talent,
+          text: "出生年月日總和"
+        },
+        {
+          title: "圈數多",
+          value: strongestText,
+          text: "九宮格中出現最多的能量數字"
+        },
+        {
+          title: "連線數",
+          value: result.lines.large.length + result.lines.small.length,
+          text: "大連線與小連線總數"
+        }
+      ];
+
+      ranking.innerHTML = items.map((item, index) => `
+        <article class="rank-card ${item.title === "生日數" ? "is-birthday" : ""}">
+          <span class="rank-index">${index + 1}</span>
+          <div>
+            <h3>${item.title}</h3>
+            <p>${item.text}</p>
+          </div>
+          <strong class="rank-value">${item.value}</strong>
+        </article>
+      `).join("");
+    }
+
+    function renderOilSuggestion(result) {
+      const oil = oilRecommendations[result.life];
+      fields.oilNumber.textContent = `${result.life} 號人`;
+      fields.oilBlend.textContent = oil.blend;
+      fields.oilMood.textContent = oil.mood;
+      fields.oilOils.textContent = oil.oils.join("、");
+    }
+
+    function render(result) {
+      if (!result) return;
+      fields.talentNumber.textContent = result.talent;
+      fields.talentFormula.textContent = result.allDigits.join("+");
+      fields.lifeNumber.textContent = result.life;
+      fields.lifeFormula.textContent = formulaFor(result.talent);
+      fields.birthdayNumber.textContent = result.birthday;
+      fields.birthdayFormula.textContent = result.birthdayParts.join("+");
+      fields.zodiacNumber.textContent = result.zodiac.number;
+      fields.zodiacLabel.textContent = result.zodiac.name;
+      fields.birthLabel.textContent = formatDateParts(result.year, result.month, result.day);
+      fields.emptyNumbers.textContent = result.empty.length
+        ? `空缺數：${result.empty.join("、")}。不是缺點，代表這些特質比較需要後天刻意練習。`
+        : "空缺數：無。九宮格能量很滿，重點會放在聚焦與取捨。";
+      fields.largeLines.textContent = result.lines.large.length
+        ? result.lines.large.map(lineLabel).join("、")
+        : "NA";
+      fields.largeLineCount.textContent = `共 ${result.lines.large.length} 條`;
+      fields.smallLines.textContent = result.lines.small.length
+        ? result.lines.small.map(lineLabel).join("、")
+        : "NA";
+      fields.smallLineCount.textContent = `共 ${result.lines.small.length} 條`;
+      fields.lifeExplainNumber.textContent = result.life;
+      fields.lifeExplainTitle.textContent = lifeMeanings[result.life].title;
+      fields.lifeExplainBody.textContent = lifeMeanings[result.life].body;
+      fields.lifeExplainPositive.textContent = lifeMeanings[result.life].positive;
+      fields.lifeExplainShadow.textContent = lifeMeanings[result.life].shadow;
+      fields.lifeExplainGift.textContent = lifeMeanings[result.life].gift;
+      fields.lifeExplainGrowth.textContent = lifeMeanings[result.life].growth;
+      fields.birthdayExplainNumber.textContent = result.birthday;
+      fields.birthdayExplainTitle.textContent = birthdayMeanings[result.birthday].title;
+      fields.birthdayExplainBody.textContent = birthdayMeanings[result.birthday].body;
+      fields.birthdayExplainPositive.textContent = birthdayMeanings[result.birthday].positive;
+      fields.birthdayExplainShadow.textContent = birthdayMeanings[result.birthday].shadow;
+      const talentDescription = describeTalent(result);
+      const strongestDescription = describeStrongest(result);
+      const lineDescription = describeLines(result);
+      fields.talentExplainNumber.textContent = result.talent;
+      fields.talentExplainTitle.textContent = talentDescription.title;
+      fields.talentExplainBody.textContent = talentDescription.body;
+      fields.talentExplainPositive.textContent = talentDescription.positive;
+      fields.talentExplainShadow.textContent = talentDescription.shadow;
+      fields.strongExplainNumber.textContent = result.strongest.length ? result.strongest.join("、") : "無";
+      fields.strongExplainTitle.textContent = strongestDescription.title;
+      fields.strongExplainBody.textContent = strongestDescription.body;
+      fields.strongExplainPositive.textContent = strongestDescription.positive;
+      fields.strongExplainShadow.textContent = strongestDescription.shadow;
+      fields.lineExplainNumber.textContent = result.lines.large.length + result.lines.small.length;
+      fields.lineExplainTitle.textContent = lineDescription.title;
+      fields.lineExplainBody.textContent = lineDescription.body;
+      fields.lineExplainShadow.textContent = lineDescription.shadow;
+
+      renderGrid(result);
+      renderRanking(result);
+      renderOilSuggestion(result);
+      renderLineList(result);
+      renderFullReport(result);
+    }
+
+    function renderFromInputs() {
+      const dateValue = getDateValue();
+      if (dateValue) render(calculate(dateValue));
+    }
+
+    function nextDateInput(input) {
+      if (input === birthYear) return birthMonth;
+      if (input === birthMonth) return birthDay;
+      return null;
+    }
+
+    function previousDateInput(input) {
+      if (input === birthDay) return birthMonth;
+      if (input === birthMonth) return birthYear;
+      return null;
+    }
+
+    function moveToInput(input) {
+      if (!input) return;
+      input.focus();
+      input.select();
+    }
+
+    function splitCompactDate(value) {
+      const digits = onlyDigits(value);
+      if (digits.length < 8) return false;
+      birthYear.value = digits.slice(0, 4);
+      birthMonth.value = digits.slice(4, 6);
+      birthDay.value = digits.slice(6, 8);
+      moveToInput(birthDay);
+      renderFromInputs();
+      return true;
+    }
+
+    function handleDatePartInput(event) {
+      const input = event.currentTarget;
+      const maxLength = Number(input.maxLength);
+      const digits = onlyDigits(input.value);
+
+      if (input === birthYear && splitCompactDate(digits)) {
+        return;
+      }
+
+      input.value = digits.slice(0, maxLength);
+
+      if (input.value.length >= maxLength) {
+        moveToInput(nextDateInput(input));
+      }
+
+      renderFromInputs();
+    }
+
+    function padDatePart(event) {
+      const input = event.currentTarget;
+      if (input !== birthYear && input.value.length === 1) {
+        input.value = input.value.padStart(2, "0");
+      }
+      renderFromInputs();
+    }
+
+    [birthYear, birthMonth, birthDay].forEach((input) => {
+      input.addEventListener("input", handleDatePartInput);
+      input.addEventListener("blur", padDatePart);
+      input.addEventListener("focus", () => input.select());
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "/" || event.key === "-" || event.key === "Enter") {
+          event.preventDefault();
+          padDatePart({ currentTarget: input });
+          moveToInput(nextDateInput(input));
+        }
+
+        if (event.key === "Backspace" && input.selectionStart === 0 && input.selectionEnd === 0) {
+          const previous = previousDateInput(input);
+          if (previous) {
+            event.preventDefault();
+            moveToInput(previous);
+          }
+        }
+      });
+      input.addEventListener("paste", (event) => {
+        const pasted = onlyDigits(event.clipboardData.getData("text"));
+        if (pasted.length >= 8) {
+          event.preventDefault();
+          splitCompactDate(pasted);
+        }
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      renderFromInputs();
+    });
+
+    todayBtn.addEventListener("click", () => {
+      const today = new Date();
+      setDateFields(today);
+      renderFromInputs();
+    });
+
+    renderFromInputs();
+  </script>
+</body>
+</html>
