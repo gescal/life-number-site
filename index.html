@@ -2293,7 +2293,19 @@
       fields.reportTitle.textContent = `${compactDate} 完整數字命理解析`;
       fields.fullReport.innerHTML = `
         <section class="report-section">
-          <h4>一、核心數字</h4>
+          <h4>一、綜合解讀</h4>
+          <p>${buildOverviewIntro(result)}</p>
+          ${bulletList([
+            `<strong>主命數 ${result.life}：</strong>${mainLineParts.join("")}`,
+            `<strong>生日數 ${result.birthday}：</strong>${birthdayLineParts.join("")}`,
+            `<strong>天賦數 ${result.talent}：</strong>${talentLine}`,
+            `<strong>核心課題：</strong>${buildCorePractice(result)}`
+          ])}
+          <div class="report-callout">💡 ${buildLifeReminder(result)}</div>
+        </section>
+
+        <section class="report-section">
+          <h4>二、核心數字</h4>
 
           <div class="report-subsection">
             <h5>👑 主命數：${result.life}</h5>
@@ -2342,7 +2354,7 @@
         </section>
 
         <section class="report-section">
-          <h4>二、九宮格連線</h4>
+          <h4>三、九宮格連線</h4>
           <p>連線代表能量的流動。三點完整連成一線時，這條能量路徑比較自然；兩點形成小連線時，互動模式已經有基礎，但仍需要中間能量協調。本盤共 <strong>${lineCount}</strong> 條連線（大連線 ${result.lines.large.length} 條、小連線 ${result.lines.small.length} 條）。</p>
 
           <div class="report-subsection">
@@ -2367,18 +2379,6 @@
             ${result.empty.includes(5) && result.lines.small.length ? `<div class="report-callout">所有小連線都因空缺數 5 而無法完整，這更強調了 5（彈性、變化）是你人生最需要修煉的課題。</div>` : ""}
             ${smallBlocks}
           </div>
-        </section>
-
-        <section class="report-section">
-          <h4>三、綜合解讀</h4>
-          <p>${buildOverviewIntro(result)}</p>
-          ${bulletList([
-            `<strong>主命數 ${result.life}：</strong>${mainLineParts.join("")}`,
-            `<strong>生日數 ${result.birthday}：</strong>${birthdayLineParts.join("")}`,
-            `<strong>天賦數 ${result.talent}：</strong>${talentLine}`,
-            `<strong>核心課題：</strong>${buildCorePractice(result)}`
-          ])}
-          <div class="report-callout">💡 ${buildLifeReminder(result)}</div>
         </section>
 
       `;
